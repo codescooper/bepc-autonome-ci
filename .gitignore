@@ -6,3 +6,7 @@ dist/
 !.env.example
 *.log
 .DS_Store
+
+# Temporary browser test artifacts
+test-results/
+playwright-report/

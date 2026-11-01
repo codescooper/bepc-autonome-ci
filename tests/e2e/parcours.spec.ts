@@ -51,3 +51,47 @@ test('physique-chimie: première leçon accessible en mode guidé et bibliothèq
   await expect(page.getByRole('heading',{name:'Masse et poids d’un corps'})).toBeVisible();
  }
 });
+
+test('évaluation enrichie : doubles clics, bilan vérifié et progression', async ({page}) => {
+ await page.goto('/matiere/physique-chimie/masse-et-poids-d-un-corps');
+ await page.getByRole('button', {name:'Je me teste'}).click();
+ const doubleClick = async (name: string) => {
+  await page.getByRole('button', {name, exact:true}).evaluate((button: HTMLButtonElement) => { button.click(); button.click(); });
+ };
+ await expect(page.getByRole('button', {name:'Vérifier ma réponse'})).toBeDisabled();
+ await expect(page.getByRole('button', {name:'Installer le modèle portable (WebGPU)'})).toBeVisible();
+ await page.getByRole('textbox', {name:"Réponse à l'exercice"}).fill('40 N');
+ await doubleClick('Vérifier ma réponse');
+ await expect(page.getByText('✓ Bonne réponse', {exact:true})).toBeVisible();
+ await page.getByRole('textbox', {name:"Réponse à l'exercice"}).fill('999');
+ await expect(page.getByRole('textbox', {name:"Réponse à l'exercice"})).toHaveValue('40 N');
+ await doubleClick('Question suivante →');
+ await expect(page.getByText('ENTRAÎNEMENT · 2/2', {exact:false})).toBeVisible();
+ await page.getByRole('radio', {name:'Vrai', exact:true}).check();
+ await doubleClick('Vérifier ma réponse');
+ await doubleClick('Voir mon bilan →');
+ await expect(page.getByText('2 réponse(s) correcte(s) vérifiée(s) sur 2.', {exact:true})).toBeVisible();
+ await page.getByRole('button', {name:'Terminer la leçon et continuer →'}).click();
+ await expect(page).toHaveURL(/\/matiere\/physique-chimie\/les-forces/);
+ await expect(page.getByRole('heading', {name:'Leçon verrouillée'})).toHaveCount(0);
+});
+
+test('évaluation enrichie : une erreur ne déverrouille pas la leçon suivante', async ({page}) => {
+ await page.goto('/matiere/physique-chimie/masse-et-poids-d-un-corps');
+ await page.getByRole('button', {name:'Je me teste'}).click();
+ await page.getByRole('textbox', {name:"Réponse à l'exercice"}).fill('999');
+ await page.getByRole('button', {name:'Vérifier ma réponse'}).click();
+ await expect(page.getByRole('button', {name:'Question suivante →'})).toBeEnabled();
+ await page.getByRole('button', {name:'Question suivante →'}).click();
+ await page.getByRole('radio', {name:'Vrai', exact:true}).check();
+ await page.getByRole('button', {name:'Vérifier ma réponse'}).click();
+ await page.getByRole('button', {name:'Voir mon bilan →'}).click();
+ await expect(page.getByRole('button', {name:'Terminer la leçon et continuer →'})).toHaveCount(0);
+ await page.getByRole('button', {name:'Recommencer les exercices ↻'}).click();
+ await expect(page.getByRole('textbox', {name:"Réponse à l'exercice"})).toHaveValue('');
+ await page.getByRole('textbox', {name:"Réponse à l'exercice"}).fill('40 N');
+ await page.getByRole('button', {name:'Vérifier ma réponse'}).click();
+ await expect(page.getByText('✓ Bonne réponse', {exact:true})).toBeVisible();
+ await page.goto('/matiere/physique-chimie/les-forces');
+ await expect(page.getByRole('heading', {name:'Leçon verrouillée'})).toBeVisible();
+});

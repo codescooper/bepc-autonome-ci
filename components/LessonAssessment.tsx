@@ -1,17 +1,24 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { RichLesson } from '../lib/rich-lessons';
 import { evaluateAnswer } from '../lib/evaluation';
 import { gradeHybrid, type HybridResult } from '../lib/hybrid-grader';
 import { rubricFor } from '../lib/grading-rubrics';
 import { browserLocalJudge, initializeLocalAI, localAIAvailable } from '../lib/browser-local-ai';
 import { recordAssessment } from '../lib/assessment-result.mjs';
+import { initializePortableAI, portableLocalJudge, portableAIBackend } from '../lib/portable-local-ai';
 import ScienceInput, { FloatingCalculator } from './ScienceTools';
 
 type Props = { lesson: RichLesson; onComplete?: () => void };
 
 export default function LessonAssessment({ lesson, onComplete }: Props) {
+  const verifiedIndex = useRef<number | null>(null);
+  const advancedIndex = useRef<number | null>(null);
+  const initializing = useRef(false);
+  const completed = useRef(false);
+  const [portableReady, setPortableReady] = useState(false);
+  const [aiBusy, setAiBusy] = useState(false);
   const [aiReady, setAiReady] = useState(false);
   const [aiMessage, setAiMessage] = useState('');
   const [grading, setGrading] = useState(false);
@@ -28,6 +35,9 @@ export default function LessonAssessment({ lesson, onComplete }: Props) {
   const localAISupported = localAIAvailable();
 
   const enableAI = async () => {
+    if (initializing.current) return;
+    initializing.current = true;
+    setAiBusy(true);
     setAiMessage('Initialisation…');
     try {
       await initializeLocalAI(setAiMessage);
@@ -35,22 +45,44 @@ export default function LessonAssessment({ lesson, onComplete }: Props) {
     } catch (error) {
       setAiMessage(error instanceof Error ? error.message : 'Modèle local indisponible.');
       setAiReady(false);
+    } finally {
+      initializing.current = false;
+      setAiBusy(false);
+    }
+  };
+
+  const enablePortable = async () => {
+    if (initializing.current) return;
+    initializing.current = true;
+    setAiBusy(true);
+    setAiMessage('Préparation du modèle portable…');
+    try {
+      await initializePortableAI(setAiMessage);
+      setPortableReady(true);
+    } catch (error) {
+      setAiMessage(error instanceof Error ? error.message : 'Modèle portable indisponible.');
+    } finally {
+      initializing.current = false;
+      setAiBusy(false);
     }
   };
 
   const verify = async () => {
-    if (!answer.trim() || grading) return;
+    if (!test || !answer.trim() || grading || verifiedIndex.current === index) return;
+    verifiedIndex.current = index;
     setChecked(true);
     if (!localAIEligible) return;
     setGrading(true);
     try {
-      setHybrid(await gradeHybrid(test, answer, rubricFor(test.id), aiReady ? browserLocalJudge : undefined));
+      setHybrid(await gradeHybrid(test, answer, rubricFor(test.id), portableReady ? portableLocalJudge : aiReady ? browserLocalJudge : undefined));
     } finally {
       setGrading(false);
     }
   };
 
   const next = () => {
+    if (!checked || grading || advancedIndex.current === index) return;
+    advancedIndex.current = index;
     const status = recordAssessment(outcome.status, hybrid?.status ?? null, selfAssessed);
     setResults((current) => [...current, status]);
     setIndex((current) => current + 1);
@@ -75,10 +107,10 @@ export default function LessonAssessment({ lesson, onComplete }: Props) {
         {toReview > 0 && <p>{toReview} réponse(s) à revoir.</p>}
         <p>Ce bilan est un entraînement : il ne déverrouille pas automatiquement les leçons suivantes.</p>
         {onComplete && allCorrect && (
-          <button type="button" className="primary" onClick={onComplete}>Terminer la leçon et continuer →</button>
+          <button type="button" className="primary" onClick={() => { if (!completed.current) { completed.current = true; onComplete(); } }}>Terminer la leçon et continuer →</button>
         )}
         {onComplete && !allCorrect && <p>La leçon reste en cours : corrige les réponses non vérifiées avant de continuer.</p>}
-        <button type="button" onClick={() => { setIndex(0); setResults([]); setHybrid(null); }}>
+        <button type="button" onClick={() => { setIndex(0); setResults([]); setHybrid(null); setAnswer(''); setChecked(false); setSelfAssessed(false); verifiedIndex.current = null; advancedIndex.current = null; completed.current = false; }}>
           Recommencer les exercices ↻
         </button>
       </section>
@@ -111,19 +143,23 @@ export default function LessonAssessment({ lesson, onComplete }: Props) {
           ))}
         </div>
       ) : (
-        <ScienceInput value={answer} onChange={setAnswer} prompt={test.prompt} lesson={lesson.id} subject={lesson.subject} />
+        <ScienceInput value={answer} onChange={(value) => { if (!checked && verifiedIndex.current !== index) setAnswer(value); }} prompt={test.prompt} lesson={lesson.id} subject={lesson.subject} />
       )}
       {['mathematiques', 'physique-chimie'].includes(lesson.subject) && <FloatingCalculator />}
 
       <div className="assessmentAI" aria-live="polite">
-        <p><strong>IA locale expérimentale :</strong> {aiReady ? 'prête' : aiMessage || 'facultative'}</p>
+        <p><strong>IA locale expérimentale :</strong> {portableReady ? portableAIBackend() + ' prêt' : aiReady ? 'API native prête' : aiMessage || 'facultative'}</p>
         <button
           type="button"
-          disabled={!localAIEligible || !localAISupported || checked || aiReady}
+          disabled={!localAIEligible || !localAISupported || checked || aiReady || aiBusy || portableReady}
           onClick={() => void enableAI()}
         >
           {aiReady ? 'IA locale activée' : 'Activer l’IA locale'}
         </button>
+        <button type="button" disabled={!localAIEligible || checked || aiBusy || portableReady} onClick={() => void enablePortable()}>
+          {portableReady ? 'Modèle portable activé' : 'Installer le modèle portable (WebGPU)'}
+        </button>
+        <small>Qwen2.5 0,5B via Transformers.js : téléchargement volontaire, WebGPU requis. En cas d’échec, la correction par critères reste active.</small>
         {!localAISupported && <small>Indisponible dans ce navigateur ou sur cet appareil. La correction par critères reste active.</small>}
         {localAISupported && !localAIEligible && <small>Réservée aux réponses ouvertes et aux exercices à ordonner ; les autres réponses sont corrigées par règles.</small>}
         {aiReady && <small>Utilisée pour examiner les réponses compatibles, sans remplacer les critères de correction.</small>}

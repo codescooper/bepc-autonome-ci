@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import ts from 'typescript';
+const moduleURL = (source) => 'data:text/javascript;base64,' + Buffer.from(source).toString('base64');
+const compile = async (file) => ts.transpile(await fs.readFile(new URL(file, import.meta.url), 'utf8'), {module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022});
+const evaluation = moduleURL((await compile('../lib/evaluation.ts')).replace("'./order-answer.mjs'", JSON.stringify(new URL('../lib/order-answer.mjs', import.meta.url).href)));
+const grader = (await compile('../lib/hybrid-grader.ts')).replace("'./evaluation'", JSON.stringify(evaluation)).replace("'./rubric-match.mjs'", JSON.stringify(new URL('../lib/rubric-match.mjs', import.meta.url).href));
+const {gradeHybrid} = await import(moduleURL(grader));
+const test = {id:'safety',type:'short',prompt:'Explique.',answer:'Réponse ouverte',explanation:'Critères attendus',difficulty:1};
+const rubric = {questionId:test.id,minConfidence:0.85,criteria:[{id:'a',label:'Vocabulaire',weight:1,acceptedPhrases:['vocabulaire']},{id:'b',label:'Compréhension',weight:1,acceptedPhrases:['compréhension']}]};
+const judge = async () => ({verdict:'correct',confidence:1,matchedCriteria:['a','b'],feedback:'Avis positif',provider:'test'});
+assert.equal((await gradeHybrid(test,'aucun élément',rubric,judge)).status,'review','LLM alone cannot validate');
+assert.equal((await gradeHybrid(test,'vocabulaire et compréhension',rubric,judge)).status,'correct','complete deterministic criteria validate');
+assert.equal((await gradeHybrid(test,'vocabulaire',rubric,async()=>{throw Error('offline')})).status,'partial','offline fallback preserves partial credit');
+assert.equal((await gradeHybrid(test,'aucun élément',rubric,async()=>{throw Error('offline')})).status,'review');
+assert.equal((await gradeHybrid(test,'',rubric,judge)).status,'incorrect');
+assert.equal((await gradeHybrid(test,'aucun élément',undefined,judge)).status,'review','no rubric cannot validate');
+console.log('Hybrid safety gate OK · 6 assertions');
