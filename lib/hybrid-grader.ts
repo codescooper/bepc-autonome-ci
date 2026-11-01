@@ -1,5 +1,6 @@
 import type {TestItem} from './rich-lessons';
 import {evaluateAnswer} from './evaluation';
+import {matchesAcceptedPhrase} from './rubric-match.mjs';
 export type Criterion={id:string;label:string;weight:number;acceptedPhrases:string[]};
 export type Rubric={questionId:string;criteria:Criterion[];forbiddenClaims?:string[];minConfidence:number};
 export type LocalJudgeResult={verdict:'correct'|'partial'|'incorrect'|'uncertain';confidence:number;matchedCriteria:string[];feedback:string;provider:string};
@@ -14,7 +15,7 @@ export async function gradeHybrid(test:TestItem,response:string,rubric?:Rubric,j
  if(!rubric||!rubric.criteria.length)return{status:'review',confidence:0,feedback:'Cette réponse nécessite une vérification guidée.',source:'fallback',matchedCriteria:[]};
  const text=clean(response);
  if(rubric.forbiddenClaims?.some(claim=>text.includes(clean(claim))))return{status:'review',confidence:0,feedback:'Une affirmation semble contredire le cours. Relis la correction.',source:'rules',matchedCriteria:[]};
- const matched=rubric.criteria.filter(c=>c.acceptedPhrases.some(phrase=>text.includes(clean(phrase)))).map(c=>c.id);
+ const matched=rubric.criteria.filter(c=>c.acceptedPhrases.some(phrase=>matchesAcceptedPhrase(response,phrase))).map(c=>c.id);
  const weight=rubric.criteria.reduce((s,c)=>s+c.weight,0);
  const score=rubric.criteria.filter(c=>matched.includes(c.id)).reduce((s,c)=>s+c.weight,0)/Math.max(weight,1);
  if(score===1)return{status:'correct',confidence:0.95,feedback:'Tous les critères attendus sont présents.',source:'rules',matchedCriteria:matched};

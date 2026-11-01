@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "node tests/smoke.mjs && node tests/coverage.mjs && node tests/progression.mjs",
+    "test": "node tests/smoke.mjs && node tests/coverage.mjs && node tests/progression.mjs && node tests/assessment-result.mjs && node tests/rubric-match.mjs && node tests/order-answer.mjs",
     "check": "npm run test && npm run build",
     "test:e2e": "playwright test"
   },
