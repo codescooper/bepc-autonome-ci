@@ -22,3 +22,12 @@ data.set('bepc-progress-v2','before');assert.throws(()=>restoreBackup(broken,sav
 assert.equal(validProgress({completed:[],skills:{x:{attempts:1,correct:2,score:200}}}),false);
 assert.equal(validGame({xp:0,streak:0,lastStudyDay:null,reviews:null,history:[]}),false);
 console.log('Backup: validated v1/v2, pilot history, invalid schemas, allowlist and quota rollback OK');
+
+const {SPANISH_PRACTICE_KEY,emptySpanishHistory}=await importTS('../../lib/spanish-practice.ts');
+const spanish=JSON.stringify({...emptySpanishHistory,draft:{answers:{'es01-c1':'En Bouaké.'},writing:'Mi texto con acentos y ñ.'}});
+data.set('bepc-progress-v2',progress);
+data.set(SPANISH_PRACTICE_KEY,spanish);
+const updated=parseBackup(backupText(store));assert.equal(updated.data[SPANISH_PRACTICE_KEY],spanish);
+data.delete(SPANISH_PRACTICE_KEY);restoreBackup(store,updated);assert.equal(data.get(SPANISH_PRACTICE_KEY),spanish);
+assert.throws(()=>parseBackup(JSON.stringify({version:2,data:{[SPANISH_PRACTICE_KEY]:'{"version":1,"attempts":[],"draft":{"answers":[],"writing":"x"}}'}})),/invalides/);
+console.log('Spanish paper draft and history included in validated general backup');

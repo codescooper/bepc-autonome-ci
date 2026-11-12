@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { RichLesson } from '../lib/rich-lessons';
+import {assessmentOptions} from '../lib/assessment-options';
 import { evaluateAnswer } from '../lib/evaluation';
 import { gradeHybrid, type HybridResult } from '../lib/hybrid-grader';
 import { rubricFor } from '../lib/grading-rubrics';
@@ -182,7 +183,7 @@ export default function LessonAssessment({ lesson, onComplete }: Props) {
       </>}
       {test.options?.length ? (
         <div className="assessmentOptions">
-          {test.options.map((option) => (
+          {assessmentOptions(test).map((option) => (
             <label key={option}>
               <input
                 type="radio"
@@ -199,6 +200,7 @@ export default function LessonAssessment({ lesson, onComplete }: Props) {
       ) : (
         <ScienceInput value={answer} onChange={(value) => { if (!checked && verifiedIndex.current !== index) setAnswer(value); }} prompt={test.prompt} lesson={lesson.id} subject={lesson.subject} />
       )}
+      {lesson.subject === 'espagnol' && !checked && <div className="spanishKeys" aria-label="Caractères espagnols">{['á','é','í','ó','ú','ñ','ü','¿','¡'].map(char=><button key={char} type="button" onClick={()=>setAnswer(value=>value+char)}>Insérer {char}</button>)}</div>}
       {['mathematiques', 'physique-chimie'].includes(lesson.subject) && <FloatingCalculator />}
 
       <div className="assessmentAI" aria-live="polite">

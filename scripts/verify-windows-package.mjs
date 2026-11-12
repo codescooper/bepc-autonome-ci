@@ -40,7 +40,7 @@ const stateAfter = JSON.parse(await readFile(path.join(extracted, 'etat', 'serve
 if (stateBefore.pid !== stateAfter.pid || stateBefore.token !== stateAfter.token) throw new Error('Un double lancement a changé le serveur');
 
 const { effectiveCurriculum } = await importTS('../../lib/curriculum-3e.ts');
-const routes = ['/', '/programme', '/pilote', '/bepc', '/diagnostic', '/progres', '/annales', '/dictionnaire', '/sante'];
+const routes = ['/', '/programme', '/pilote', '/bepc', '/diagnostic', '/progres', '/annales', '/dictionnaire', '/sante', '/bien-demarrer', '/espagnol/entrainement', '/annales/corrections/ci-bepc-2023-espagnol-zone1', '/annales/corrections/ci-bepc-2024-espagnol-zone2', '/annales/corrections/ci-bepc-2025-edhc-zone1'];
 for (const subject of effectiveCurriculum) {
   routes.push('/programme/' + subject.id);
   for (const unit of subject.units) routes.push('/programme/' + subject.id + '/' + unit.id);
@@ -53,14 +53,14 @@ const home = await (await get('/')).text();
 const js = home.match(/src="([^" ]*\/_next\/static\/[^" ]+\.js)"/);
 if (!js) throw new Error('Aucun script navigateur trouvé dans l’accueil');
 await get(js[1].replaceAll('&amp;', '&'));
-const annales = await (await get('/annales')).text();
-const pdfLinks = [...annales.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>Ouvrir le sujet PDF/g)].map(match => match[1].replaceAll('&amp;', '&'));
-if (!pdfLinks.length) throw new Error('Aucun lien PDF trouvé dans les annales');
-const localPdfs = pdfLinks.filter(href => new URL(href, origin).origin === origin);
-for (const href of localPdfs) {
-  const pdfResponse = await get(href);
-  const pdfBytes = new Uint8Array(await pdfResponse.arrayBuffer());
-  if (new TextDecoder().decode(pdfBytes.slice(0, 5)) !== '%PDF-') throw new Error('Le sujet local n’est pas un PDF');
+const offlineManifest=await (await get('/annales/manifest.json')).json();
+if(offlineManifest.schemaVersion!==1||!Array.isArray(offlineManifest.items)||offlineManifest.items.length<10)throw Error('Documents hors ligne manquants.');
+const localPdfs=offlineManifest.items.map(item=>item.file);
+for(const item of offlineManifest.items){
+ const pdfResponse=await get(item.file);
+ if(!pdfResponse.headers.get('content-type')?.includes('application/pdf'))throw Error('Type PDF incorrect');
+ const bytes=Buffer.from(await pdfResponse.arrayBuffer());
+ if(bytes.subarray(0,5).toString()!=='%PDF-'||createHash('sha256').update(bytes).digest('hex')!==item.sha256)throw Error('PDF local différent du document vérifié : '+item.id);
 }
 
 console.log(invoke('stop').trim());
@@ -71,6 +71,6 @@ if (!stopped) throw new Error('Le serveur reste actif après l’arrêt');
 console.log(invoke('stop').trim());
 console.log(invoke('start').trim());
 await get('/');
-const report = { archive, extracted, buildId: packageMetadata.buildId, inventoryVerified: inventory.length, pages: routes.length, subjects: effectiveCurriculum.length, units: effectiveCurriculum.reduce((sum, subject) => sum + subject.units.length, 0), staticScript: js[1], localPdfsTested: localPdfs.length, externalPdfsNotFetched: pdfLinks.length - localPdfs.length, doubleLaunch: 'passed', stop: 'passed', secondStop: 'passed', restart: 'passed', onlyLoopbackRequests: true, serverLeftRunning: origin, completedAt: new Date().toISOString() };
+const report = { archive, extracted, buildId: packageMetadata.buildId, inventoryVerified: inventory.length, pages: routes.length, subjects: effectiveCurriculum.length, units: effectiveCurriculum.reduce((sum, subject) => sum + subject.units.length, 0), staticScript: js[1], localPdfsTested: localPdfs.length, externalPdfsNotFetched: 0, doubleLaunch: 'passed', stop: 'passed', secondStop: 'passed', restart: 'passed', onlyLoopbackRequests: true, serverLeftRunning: origin, completedAt: new Date().toISOString() };
 await writeFile(path.join(extracted, 'verification-paquet.json'), JSON.stringify(report, null, 2));
 console.log(JSON.stringify(report, null, 2));

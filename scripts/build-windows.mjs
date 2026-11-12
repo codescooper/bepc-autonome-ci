@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { verifyOfflineAnnales } from './prepare-offline-annales.mjs';
 
 const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -10,8 +11,13 @@ const outputIndex = args.indexOf('--output');
 const outputRoot = path.resolve(outputIndex >= 0 ? args[outputIndex + 1] : path.join(project, 'dist'));
 const standalone = path.join(project, '.next', 'standalone');
 const skip = new Set(['.git', '.env', 'test-results', 'playwright-report']);
+const annalesDirectory = path.join(project, 'public', 'annales');
 
 if (process.platform !== 'win32') throw new Error('Construire le paquet sur Windows pour inclure le runtime et les modules Windows.');
+// All indexed papers and corrections must already be present and verified locally.
+// Downloading is an explicit preparation step, never a side effect of packaging.
+const offlineAnnales = await verifyOfflineAnnales();
+const allowedAnnales = new Set(['manifest.json', ...offlineAnnales.manifest.items.map(item => path.basename(item.file))]);
 await access(path.join(standalone, 'server.js')).catch(() => { throw new Error('Lance npm run check avec output: standalone avant de creer le paquet.'); });
 const manifest = JSON.parse(await readFile(path.join(project, 'package.json'), 'utf8'));
 const buildId = (await readFile(path.join(project, '.next', 'BUILD_ID'), 'utf8')).trim();
@@ -22,6 +28,8 @@ await mkdir(outputRoot, { recursive: true });
 // Never reuse, erase or overwrite a user's existing package.
 await mkdir(destination);
 const filter = source => {
+  const annaleRelative = path.relative(annalesDirectory, source);
+  if (annaleRelative && !annaleRelative.startsWith('..') && !path.isAbsolute(annaleRelative) && !allowedAnnales.has(annaleRelative)) return false;
   const name = path.basename(source);
   const relative = path.relative(standalone, source).split(path.sep).join('/');
   return !skip.has(name) && relative !== '.next/cache' && !name.startsWith('.env.') && !name.endsWith('.log');
@@ -34,10 +42,12 @@ await cp(process.execPath, path.join(destination, 'runtime', 'node.exe'));
 await mkdir(path.join(destination, 'outils'));
 for (const name of ['launcher.cjs', 'run-server.cjs']) await cp(path.join(project, 'scripts', 'windows', name), path.join(destination, 'outils', name));
 for (const name of ['Lancer BEPC.cmd', 'Arreter BEPC.cmd']) await cp(path.join(project, 'scripts', 'windows', name), path.join(destination, name));
-const metadata = { app: 'bepc-autonome-ci', version: manifest.version, buildId, node: process.version, arch: process.arch, packagedAt: new Date().toISOString() };
+const metadata = { app: 'bepc-autonome-ci', version: manifest.version, buildId, node: process.version, arch: process.arch, packagedAt: new Date().toISOString(), offlineAnnales: { documents: offlineAnnales.documents, bytes: offlineAnnales.bytes, preparedAt: offlineAnnales.manifest.preparedAt } };
 await writeFile(path.join(destination, 'version.json'), JSON.stringify(metadata, null, 2));
 await writeFile(path.join(destination, 'app', 'public', 'bepc-package.json'), JSON.stringify(metadata));
 await cp(path.join(project, 'docs', 'installation-windows.md'), path.join(destination, 'LISEZ-MOI.md'));
+await mkdir(path.join(destination, 'documentation'));
+for(const name of ['annales-hors-ligne.md','annales.md','entrainement-espagnol.md','spanish-sources.md','maths-study-sources.md','physics-sources.md','french-sources.md','english-study-sources.md','svt-sources.md','hg-sources.md','edhc-sources.md']) await cp(path.join(project,'docs',name),path.join(destination,'documentation',name));
 await mkdir(path.join(destination, 'licences'));
 const licenseIndex = args.indexOf('--node-license');
 const nodeLicense = licenseIndex >= 0

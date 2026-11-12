@@ -14,6 +14,7 @@ function quantity(value:string){
 export function evaluateAnswer(test:TestItem,response:string):Evaluation{
   const expected=Array.isArray(test.answer)?test.answer.join(' → '):test.answer;
   const explanation=test.explanation;
+  const normalizeResponse = test.locale === 'es' ? (value:string) => value.normalize('NFC').toLowerCase().replace(/\s+/g,' ').trim().replace(/[−–]/g,'-') : normalize;
   if(!response.trim())return{status:'incorrect',expected,explanation:'Saisis une réponse avant de vérifier.'};
   if(test.type==='order')return{status:orderAnswerMatches(Array.isArray(test.answer)?test.answer:[],response)?'correct':'incorrect',expected,explanation};
   if(test.type==='short'&&/reponse ouverte|open answer/i.test(normalize(expected)))return{status:'manual',expected,explanation};
@@ -24,5 +25,5 @@ export function evaluateAnswer(test:TestItem,response:string):Evaluation{
     return{status:correct?'correct':'incorrect',expected,explanation,deterministic:true};
   }
   const alternatives=Array.isArray(test.answer)?test.answer:[test.answer];
-  return{status:alternatives.some(a=>normalize(a)===normalize(response))?'correct':'incorrect',expected,explanation};
+  return{status:alternatives.some(a=>normalizeResponse(a)===normalizeResponse(response))?'correct':'incorrect',expected,explanation};
 }

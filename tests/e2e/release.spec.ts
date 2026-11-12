@@ -1,3 +1,4 @@
+import {existsSync} from 'node:fs';
 import {test,expect} from '@playwright/test';
 test('installation: accueil, guide et annales lisibles sur trois formats',async({page})=>{
  for(const width of [1440,768,390]){
@@ -7,25 +8,29 @@ test('installation: accueil, guide et annales lisibles sur trois formats',async(
    await expect(page.getByRole('heading',{level:1})).toBeVisible();
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
    await page.screenshot({path:`test-results/release-${route.replaceAll('/','')||'accueil'}-${width}.png`});
+   if(route==='/'){expect(await page.locator('.todayPanel').evaluate(panel=>[...panel.querySelectorAll('a')].every(link=>link.getBoundingClientRect().bottom<=panel.getBoundingClientRect().bottom+1))).toBe(true);}
    if(route==='/annales'){
     await page.locator('.annalesScreen').evaluate(element=>{element.scrollTop=element.scrollHeight;});
-    await expect(page.getByText('Garder les PDF pour travailler sans Internet',{exact:true})).toBeInViewport();
+    await expect(page.getByText('Vérifier ton installation hors ligne',{exact:true})).toBeInViewport();
    }
   }
  }
 });
 test('annales: espagnol, sources, cours et corrigé absent explicite',async({page})=>{
+ test.skip(!existsSync('public/annales/manifest.json'),'Private PDF integration: run prepare:offline before this suite.');
  await page.goto('/annales');
  await expect(page.getByRole('heading',{name:'Travailler une annale'})).toBeVisible();
  await page.getByRole('combobox',{name:'Matière',exact:true}).selectOption('espagnol');
+ await expect(page.locator('.annalesList article')).toHaveCount(3);
+ await page.getByRole('combobox',{name:'Année',exact:true}).selectOption('2025');
  await expect(page.locator('.annalesList article')).toHaveCount(1);
- await expect(page.getByRole('link',{name:'Ouvrir le sujet PDF'})).toHaveAttribute('href',/https:\/\/www.fomesoutra.com\/.+2025/);
+ await expect(page.getByRole('link',{name:'Ouvrir le sujet PDF'})).toHaveAttribute('href',/^\/annales\/ci-bepc-2025-espagnol-zone1\.pdf/);
  await expect(page.getByRole('link',{name:'Ouvrir le corrigé'})).toHaveAttribute('href',/#page=3/);
  const course=page.locator('.annalesList article li a').first();
  const href=await course.getAttribute('href');await course.click();await expect(page).toHaveURL(href!);
  await expect(page.getByRole('heading',{name:'Comprendre',exact:true})).toBeVisible();
  await page.goto('/annales');await page.getByRole('combobox',{name:'Matière',exact:true}).selectOption('edhc');
- await expect(page.getByText('Corrigé non disponible dans ce document')).toBeVisible();
+ await expect(page.getByText('Corrigé scanné non disponible dans ce document')).toBeVisible();
  await expect(page.getByRole('link',{name:'Ouvrir le corrigé'})).toHaveCount(0);
 });
 test('sauvegarde générale: historique inclus, restauration explicite et fichier invalide préservé',async({page})=>{

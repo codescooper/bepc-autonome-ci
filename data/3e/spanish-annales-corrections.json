@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "notice": "Propositions pédagogiques originales après lecture des scans. Ce ne sont pas des corrigés officiels ni un barème DECO. Les réponses libres et les interprétations signalées restent à comparer avec un professeur ; aucune note automatique n’est attribuée.",
+  "corrections": [
+    {
+      "sourceAnnaleId": "ci-bepc-2024-espagnol-zone2",
+      "status": "editorial_proposal",
+      "title": "Espagnol 2024, zone II — proposition commentée",
+      "sections": [
+        {
+          "title": "A · Compréhension",
+          "items": [
+            {
+              "ref": "I · QCM",
+              "answer": "1 b ; 2 a ; 4 d.",
+              "explanation": "Un élève raconte le désaccord avec son père. Le numéro 3 est discuté séparément : ne pas transformer une interprétation en certitude.",
+              "courseHref": "/programme/espagnol/l-echange-d-information",
+              "status": "proposal",
+              "sourcePages": [
+                1
+              ]
+            },
+            {
+              "ref": "I · QCM 3",
+              "answer": "c : proposition à discuter.",
+              "explanation": "Le débat porte surtout sur la punition et les restrictions du fils. La facture introduit le conflit, mais le père exclut un problème d’argent. Sans barème authentifié, confronter les choix b et c avec le professeur.",
+              "courseHref": "/programme/espagnol/l-echange-d-information",
+              "status": "discussion",
+              "sourcePages": [
+                1
+              ]
+            },
+            {
+              "ref": "II · Vrai/Faux",
+              "answer": "1 F ; 2 V ; 3 F ; 4 V ; 5 V.",
+              "explanation": "Distinguer trois week-ends de deux semaines ; lire aussi la décision finale du père.",
+              "courseHref": "/programme/espagnol/l-echange-d-information",
+              "status": "proposal",
+              "sourcePages": [
+                2
+              ]
+            },
+            {
+              "ref": "II · Proposition 6",
+              "answer": "Interprétation à discuter.",
+              "explanation": "Le texte évoque des appels excessifs l’après-midi, pas une preuve littérale d’un usage permanent. La formulation absolue rend cette proposition discutable.",
+              "courseHref": "/programme/espagnol/l-echange-d-information",
+              "status": "discussion",
+              "sourcePages": [
+                2
+              ]
+            },
+            {
+              "ref": "III · Chronologie",
+              "answer": "2 → 1 → 3 → 5 → 6 → 4 : proposition selon l’apparition des idées.",
+              "explanation": "Le récit commence par le mécontentement, rappelle les deux anciennes punitions puis celle liée au téléphone. L’identification père/fils apparaît ensuite dans le dialogue. Le numéro 5 étant une description générale, son placement doit être discuté avec le barème du professeur.",
+              "courseHref": "/programme/espagnol/l-echange-d-information",
+              "status": "discussion",
+              "sourcePages": [
+                2
+              ]
+            }
+          ],
+          "method": "Retrouve le numéro dans le sujet PDF local. Essaie sur papier avant de lire la proposition, puis justifie ton choix avec le texte ou la règle du cours."
+        },
+        {
+          "title": "B · Usage de la langue",
+          "items": [
+            {
+              "ref": "I · Contraires",
+              "answer": "1 c ; 2 e ; 3 b ; 4 d ; 5 a.",
+              "explanation": "Paires utiles : nada/algo, nadie/alguien, tampoco/también, nunca/siempre, ninguna/alguna.",
+              "courseHref": "/programme/espagnol/l-echange-d-information",
+              "status": "proposal",
+              "sourcePages": [
+                2
+              ]
+            },
+            {
+              "ref": "II · Impératif",
+              "answer": "1 regresad ; 2 vende ; 3 dormid ; 4 sal ; 5 vayamos (vamos possible avec valeur exhortative).",
+              "explanation": "Vosotros/vosotras : infinitif moins -r, plus -d. Salir à tú est irrégulier. La RAE confirme l’usage exhortatif de vamos et vayamos.",
+              "courseHref": "/programme/espagnol/l-expression-de-l-ordre",
+              "status": "proposal",
+              "sourcePages": [
+                2
+              ]
+            }
+          ],
+          "method": "Retrouve le numéro dans le sujet PDF local. Essaie sur papier avant de lire la proposition, puis justifie ton choix avec le texte ou la règle du cours."
+        },
+        {
+          "title": "C · Production écrite",
+          "items": [
+            {
+              "ref": "Causes possibles",
+              "answer": "Estudiar poco ; pasar demasiado tiempo al teléfono.",
+              "explanation": "Autres causes cohérentes acceptables. Expliquer, puis organiser un court compte rendu.",
+              "courseHref": "/programme/espagnol/l-expression-d-opinion",
+              "status": "manual",
+              "sourcePages": [
+                2
+              ]
+            }
+          ],
+          "method": "Retrouve le numéro dans le sujet PDF local. Essaie sur papier avant de lire la proposition, puis justifie ton choix avec le texte ou la règle du cours."
+        }
+      ],
+      "writingModel": [
+        "Queridos compañeros:",
+        "En la conferencia aprendí que algunos alumnos estudian poco.",
+        "Otros usan el teléfono durante muchas horas.",
+        "Por eso, tienen dificultades para seguir las clases.",
+        "Creo que debemos organizar mejor nuestro tiempo.",
+        "También podemos ayudarnos para mejorar los resultados."
+      ],
+      "writingCriteria": [
+        "Modèle inventé à adapter, pas une réponse unique.",
+        "Citer deux causes pertinentes.",
+        "Présenter un compte rendu cohérent avec des phrases complètes et des connecteurs.",
+        "Relire accords, conjugaisons et ponctuation."
+      ],
+      "grammarSources": [
+        {
+          "title": "RAE-ASALE : ir, valeur exhortative de vamos/vayamos",
+          "url": "https://www.rae.es/dpd/ir"
+        }
+      ],
+      "sourcePages": [
+        1,
+        2
+      ]
+    },
+    {
+      "sourceAnnaleId": "ci-bepc-2023-espagnol-zone1",
+      "status": "editorial_proposal",
+      "title": "Espagnol 2023, zone I — proposition commentée",
+      "sections": [
+        {
+          "title": "A · Compréhension",
+          "items": [
+            {
+              "ref": "I · Compléter",
+              "answer": "niño ; comida ; ciudadano ; vídeo.",
+              "explanation": "Respecter le sens et le nombre des mots ; retrouver l’information dans le récit.",
+              "courseHref": "/programme/espagnol/l-echange-d-information",
+              "status": "proposal",
+              "sourcePages": [
+                1
+              ]
+            },
+            {
+              "ref": "II · QCM",
+              "answer": "1 c ; 2 b ; 3 a.",
+              "explanation": "Repérer l’âge exact, l’auteur de l’enregistrement et la situation de l’enfant.",
+              "courseHref": "/programme/espagnol/l-echange-d-information",
+              "status": "proposal",
+              "sourcePages": [
+                1,
+                2
+              ]
+            },
+            {
+              "ref": "III · Vrai/Faux",
+              "answer": "1 V ; 2 F ; 3 F ; 4 F ; 5 V ; 6 F.",
+              "explanation": "Attention au genre de l’enfant et aux généralisations : quelques personnes aident, toutes ne le font pas.",
+              "courseHref": "/programme/espagnol/l-echange-d-information",
+              "status": "proposal",
+              "sourcePages": [
+                2
+              ]
+            }
+          ],
+          "method": "Retrouve le numéro dans le sujet PDF local. Essaie sur papier avant de lire la proposition, puis justifie ton choix avec le texte ou la règle du cours."
+        },
+        {
+          "title": "B · Usage de la langue",
+          "items": [
+            {
+              "ref": "I · Contraires",
+              "answer": "1 alto ; 2 limpia ; 3 buena ; 4 delgado (ou flaco) ; 5 fácil.",
+              "explanation": "Le contraire garde le genre et le nombre de l’adjectif remplacé.",
+              "courseHref": "/programme/espagnol/l-echange-d-information",
+              "status": "proposal",
+              "sourcePages": [
+                2
+              ]
+            },
+            {
+              "ref": "II · Imparfait",
+              "answer": "1 prefería ; 2 te dabas ; 3 gustaba ; 4 sabía ; 5 se alimentaban.",
+              "explanation": "L’imparfait présente une situation passée. Les verbes pronominaux gardent leur pronom ; gustar suivi d’un infinitif reste au singulier.",
+              "courseHref": "/programme/espagnol/l-expression-des-gouts-et-des-preferences",
+              "status": "proposal",
+              "sourcePages": [
+                2
+              ]
+            }
+          ],
+          "method": "Retrouve le numéro dans le sujet PDF local. Essaie sur papier avant de lire la proposition, puis justifie ton choix avec le texte ou la règle du cours."
+        },
+        {
+          "title": "C · Production écrite",
+          "items": [
+            {
+              "ref": "Deux expressions possibles",
+              "answer": "Estoy triste ; me da mucha pena.",
+              "explanation": "Exprimer un sentiment, puis l’expliquer dans un message personnel.",
+              "courseHref": "/programme/espagnol/l-expression-des-sentiments",
+              "status": "manual",
+              "sourcePages": [
+                2
+              ]
+            }
+          ],
+          "method": "Retrouve le numéro dans le sujet PDF local. Essaie sur papier avant de lire la proposition, puis justifie ton choix avec le texte ou la règle du cours."
+        }
+      ],
+      "writingModel": [
+        "Hola, Ana:",
+        "Ayer vi una película sobre los niños de la calle.",
+        "Me dio mucha pena ver sus dificultades.",
+        "Estoy triste porque necesitan ayuda y protección.",
+        "Pienso que todos debemos actuar con solidaridad.",
+        "Un abrazo, Awa."
+      ],
+      "writingCriteria": [
+        "Modèle original à adapter ; d’autres messages cohérents sont possibles.",
+        "Employer deux expressions de tristesse.",
+        "Respecter la situation : écrire à un ami après le visionnage.",
+        "Vérifier verbes, accords, formule d’adresse et conclusion."
+      ],
+      "grammarSources": [],
+      "sourcePages": [
+        1,
+        2
+      ]
+    }
+  ]
+}

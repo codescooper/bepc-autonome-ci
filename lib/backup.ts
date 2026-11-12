@@ -1,7 +1,8 @@
+import {SPANISH_PRACTICE_KEY,validSpanishPracticeHistory} from './spanish-practice';
 import { validProgress } from './learning';
 import { validGame } from './gamification';
 import { PILOT_HISTORY_KEY, readPilotHistory } from './pilot-history';
-export const BACKUP_KEYS = ['bepc-progress-v2','bepc-game-v1','bepc-diagnostic-maths','bepc-mock-maths',PILOT_HISTORY_KEY] as const;
+export const BACKUP_KEYS = ['bepc-progress-v2','bepc-game-v1','bepc-diagnostic-maths','bepc-mock-maths',PILOT_HISTORY_KEY,SPANISH_PRACTICE_KEY] as const;
 type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 export type Backup = { version: 1 | 2; exportedAt?: string; data: Record<string, string | null> };
 export function parseBackup(text: string): Backup {
@@ -17,6 +18,7 @@ export function parseBackup(text: string): Backup {
     let valid = false;
     if (key === 'bepc-progress-v2') valid = validProgress(parsed);
     else if (key === 'bepc-game-v1') valid = validGame(parsed);
+    else if (key === SPANISH_PRACTICE_KEY) valid = validSpanishPracticeHistory(parsed);
     else if (key === PILOT_HISTORY_KEY) valid = !readPilotHistory({getItem: () => raw, setItem() {}, removeItem() {}}).warning;
     else {
       const exam = parsed as {score:number; total:number; date:string};

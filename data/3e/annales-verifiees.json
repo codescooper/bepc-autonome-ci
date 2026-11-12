@@ -4,7 +4,7 @@
   "exam": "BEPC",
   "verified_on": "2026-11-12",
   "complete": false,
-  "coverage_note": "Sélection de scans consultés. Cet index ne contient pas toutes les années, zones ou matières du BEPC. Les liens nécessitent une connexion ; aucune copie des PDF externes n’est intégrée au logiciel.",
+  "coverage_note": "Dix scans vérifiés de2023à2025, préparés séparément pour cette installation familiale hors ligne. Le manifeste local indique les copies réellement présentes. Les autres années, zones et matières ne sont pas exhaustives.",
   "annales": [
     {
       "id": "ci-bepc-2025-maths-zone1",
@@ -63,7 +63,6 @@
           "evidence": "Exercice 6 : effectifs, pourcentage et masse moyenne"
         }
       ],
-      "local_copy": false,
       "verified_sha256": "78d936fd8d93003d26347a22419e4bfd208d1f9ee5fdc34df90eee15feb5521a"
     },
     {
@@ -129,7 +128,6 @@
           "evidence": "Exercice 3 : expériences et volumes gazeux"
         }
       ],
-      "local_copy": false,
       "verified_sha256": "5517ffa8e8f91df1da1ec87269c85a68d27b87d8d886e70abae2f85cdfcaa012"
     },
     {
@@ -165,7 +163,6 @@
           "evidence": "Compréhension écrite : retrouver les informations explicites du texte"
         }
       ],
-      "local_copy": false,
       "verified_sha256": "57cd8dbe40b2cb344dd7aee24c29efb8c324f9d99513283e38322877f87c5cea"
     },
     {
@@ -225,7 +222,6 @@
           "evidence": "Exercice 1 : classement des problèmes"
         }
       ],
-      "local_copy": false,
       "verified_sha256": "657a73ac8cef43e75926f26bc5d33d7c69a2a1f70a420b223d8209f77db661dc"
     },
     {
@@ -261,7 +257,6 @@
           "evidence": "Reading, Language in Use et Writing : comparaison ville-village"
         }
       ],
-      "local_copy": false,
       "verified_sha256": "9438be97ad673b0ebaa1f7708cdcaa3e94e91ef6b1d2b9a5409c8fdc29f4e341"
     },
     {
@@ -308,8 +303,8 @@
           "evidence": "Exercice 3 : scolarité et devoirs des parents"
         }
       ],
-      "local_copy": false,
-      "verified_sha256": "4f685dff2549163c5fc06441e43201e920210bc6157291ad694887a099ab4535"
+      "verified_sha256": "4f685dff2549163c5fc06441e43201e920210bc6157291ad694887a099ab4535",
+      "editorial_correction": "ci-bepc-2025-edhc-zone1"
     },
     {
       "id": "ci-bepc-2025-svt-zone1",
@@ -362,7 +357,6 @@
           "evidence": "Exercice 3 : annoter un schéma et expliquer le trajet du sang"
         }
       ],
-      "local_copy": false,
       "verified_sha256": "2de58fc5ef9aa2e1163d40891cd3fa2d6814863e272a76bb0b3b71907652948c"
     },
     {
@@ -403,8 +397,103 @@
           "evidence": "Deuxième sujet : texte sur les forêts à résumer"
         }
       ],
-      "local_copy": false,
       "verified_sha256": "b9432952efffaeb9d06dcbd4d691ac24067fcf509c15958b45266150bec9e2f7"
+    },
+    {
+      "subject": "espagnol",
+      "subject_name": "Espagnol LV2",
+      "kind": "historical_exam_scan",
+      "host": "Fomesoutra",
+      "original_publisher": "MENA / Direction des Examens et Concours (en-tête du scan)",
+      "verified_on": "2026-11-12",
+      "verification": "subject_pages_visually_checked",
+      "pages": 2,
+      "subject_pages": [
+        1,
+        2
+      ],
+      "correction": {
+        "status": "absent_in_checked_file",
+        "url": null,
+        "starts_page": null,
+        "authority": "Aucun corrigé-barème scanné dans les deux pages consultées. Une correction éditoriale distincte peut être proposée par le logiciel ; elle n’est pas officielle."
+      },
+      "id": "ci-bepc-2024-espagnol-zone2",
+      "year": 2024,
+      "zone": 2,
+      "title": "BEPC 2024 · Espagnol LV2 · Zone 2",
+      "url": "https://www.fomesoutra.com/sujets/secondaire-1/troisieme/banque-de-sujets-du-bepc-cote-divoire/zone-2/2024-1/17055-bepc-2024-zone-2-lv2-espagnol-by-tehua/file#page=1",
+      "source_page": "https://www.fomesoutra.com/sujets/2024-1",
+      "verified_sha256": "efdf92649ba3518d1bf6594d7e1100847f7da572951e239c2d7e3340b1177449",
+      "editorial_correction": "ci-bepc-2024-espagnol-zone2",
+      "course_links": [
+        {
+          "unit": "l-echange-d-information",
+          "title": "Échange d’information et compréhension écrite",
+          "href": "/programme/espagnol/l-echange-d-information",
+          "evidence": "A : dialogue familial, repérage des personnages, informations et chronologie."
+        },
+        {
+          "unit": "l-expression-de-l-ordre",
+          "title": "Expression de l’ordre",
+          "href": "/programme/espagnol/l-expression-de-l-ordre",
+          "evidence": "B-II : conjugaison de cinq verbes à l’impératif."
+        },
+        {
+          "unit": "l-expression-d-opinion",
+          "title": "Opinion justifiée et production écrite",
+          "href": "/programme/espagnol/l-expression-d-opinion",
+          "evidence": "C : présenter les causes de difficultés scolaires dans une production courte."
+        }
+      ]
+    },
+    {
+      "subject": "espagnol",
+      "subject_name": "Espagnol LV2",
+      "kind": "historical_exam_scan",
+      "host": "Fomesoutra",
+      "original_publisher": "MENA / Direction des Examens et Concours (en-tête du scan)",
+      "verified_on": "2026-11-12",
+      "verification": "subject_pages_visually_checked",
+      "pages": 2,
+      "subject_pages": [
+        1,
+        2
+      ],
+      "correction": {
+        "status": "absent_in_checked_file",
+        "url": null,
+        "starts_page": null,
+        "authority": "Aucun corrigé-barème scanné dans les deux pages consultées. Une correction éditoriale distincte peut être proposée par le logiciel ; elle n’est pas officielle."
+      },
+      "id": "ci-bepc-2023-espagnol-zone1",
+      "year": 2023,
+      "zone": 1,
+      "title": "BEPC 2023 · Espagnol LV2 · Zone 1",
+      "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2023/16644-sujet-bepc-2023-espagnol-zone-1-cote-divoire-by-tehua/file#page=1",
+      "source_page": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2023",
+      "verified_sha256": "ba23de84d0552072db61f0eb2e37f4142b878aeeac1317c42c869981558a5d1e",
+      "editorial_correction": "ci-bepc-2023-espagnol-zone1",
+      "course_links": [
+        {
+          "unit": "l-echange-d-information",
+          "title": "Échange d’information et lecture",
+          "href": "/programme/espagnol/l-echange-d-information",
+          "evidence": "A : repérage des informations d’un texte ; B-II : imparfait de l’indicatif."
+        },
+        {
+          "unit": "l-expression-des-gouts-et-des-preferences",
+          "title": "Accord de gustar",
+          "href": "/programme/espagnol/l-expression-des-gouts-et-des-preferences",
+          "evidence": "B-II.3 : gustar suivi d’un infinitif, verbe au singulier."
+        },
+        {
+          "unit": "l-expression-des-sentiments",
+          "title": "Exprimer la tristesse",
+          "href": "/programme/espagnol/l-expression-des-sentiments",
+          "evidence": "C : expressions de tristesse et message à un ami."
+        }
+      ]
     }
   ],
   "resources": [
@@ -638,5 +727,6 @@
         }
       ]
     }
-  ]
+  ],
+  "offline_availability": "runtime_manifest"
 }

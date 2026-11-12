@@ -13,3 +13,8 @@ playwright-report/
 
 # Generated TypeScript incremental cache
 *.tsbuildinfo
+
+# Private, reproducible offline exam downloads (kept out of public Git)
+public/annales/*.pdf
+public/annales/manifest.json
+public/annales/*.part

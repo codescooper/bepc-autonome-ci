@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "notice": "Proposition pédagogique originale après lecture de la page du sujet. Aucun corrigé-barème officiel n’était présent dans le PDF consulté. Les formulations rédigées sont des exemples, pas des réponses uniques ni une attribution automatique de points.",
+  "corrections": [
+    {
+      "sourceAnnaleId": "ci-bepc-2025-edhc-zone1",
+      "status": "editorial_proposal",
+      "title": "EDHC 2025, zone I — proposition commentée",
+      "sourcePages": [1],
+      "sections": [
+        {
+          "title": "Exercice 1 · Projet d’entreprise",
+          "method": "Repère ce qui prépare l’activité et ce qui la formalise. Range les quatre étapes fournies sans ajouter une démarche absente du sujet.",
+          "items": [
+            {
+              "ref": "Ordre des quatre étapes",
+              "answer": "1 d ; 2 b ; 3 c ; 4 a.",
+              "explanation": "Dans le modèle scolaire proposé : définir une idée, étudier le marché, réunir le capital de départ puis formaliser la nouvelle entreprise. Les démarches réelles de financement et d’immatriculation peuvent s’articuler différemment selon le projet ; cet ordre répond à la liste de l’exercice, pas à un conseil juridique de création.",
+              "courseHref": "/programme/edhc/le-projet-d-entreprise",
+              "status": "proposal",
+              "sourcePages": [1]
+            }
+          ]
+        },
+        {
+          "title": "Exercice 2 · Préserver les biens publics",
+          "method": "Distingue définition, exemples, règles d’usage et justification. Pour la rédaction finale, relie un bien à son utilité collective puis aux conséquences de sa destruction ; respecte cinq lignes au maximum.",
+          "items": [
+            {
+              "ref": "Question 1 · Définir",
+              "answer": "Dans le cadre de ce cours, un bien public est un bien ou un équipement relevant de l’État ou d’une collectivité et destiné à un usage collectif ou à un service public.",
+              "explanation": "La définition met en relation appartenance collective et utilité pour la population. Public ne signifie pas que chacun peut se l’approprier ou le dégrader.",
+              "courseHref": "/programme/edhc/l-utilisation-rationnelle-des-biens-publics",
+              "status": "manual",
+              "sourcePages": [1]
+            },
+            {
+              "ref": "Question 2 a · Deux exemples",
+              "answer": "Une voie publique et un bâtiment d’école publique. D’autres exemples pertinents peuvent convenir.",
+              "explanation": "Précise le caractère public de l’exemple : toute école ou tout objet utilisé à plusieurs n’appartient pas automatiquement à l’État.",
+              "courseHref": "/programme/edhc/l-utilisation-rationnelle-des-biens-publics",
+              "status": "manual",
+              "sourcePages": [1]
+            },
+            {
+              "ref": "Question 2 b · Deux règles",
+              "answer": "Respecter l’usage et les consignes de l’équipement ; le préserver des dégradations et signaler les dommages à un responsable.",
+              "explanation": "Les deux règles portent sur un comportement concret et son effet. Il ne s’agit pas d’improviser une réparation dangereuse.",
+              "courseHref": "/programme/edhc/l-utilisation-rationnelle-des-biens-publics",
+              "status": "manual",
+              "sourcePages": [1]
+            },
+            {
+              "ref": "Question 3 · Justifier en cinq lignes au maximum",
+              "answer": "Les équipements publics rendent des services à l’ensemble de la population. Leur destruction prive les habitants de ces services et entraîne des dépenses de réparation. On peut exprimer un désaccord par des moyens pacifiques sans détruire les infrastructures. Les préserver protège donc l’intérêt collectif.",
+              "explanation": "Cette proposition relie utilité, conséquences et conduite responsable. Elle ne demande pas d’approuver toutes les décisions politiques ni de renoncer à exprimer un désaccord pacifique.",
+              "courseHref": "/programme/edhc/l-utilisation-rationnelle-des-biens-publics",
+              "status": "manual",
+              "sourcePages": [1]
+            }
+          ]
+        },
+        {
+          "title": "Exercice 3 · Scolarité et devoirs parentaux",
+          "method": "Identifie le risque concret pour l’élève fictive. Cite trois devoirs distincts, puis justifie une démarche de dialogue et d’accompagnement sans inventer une aide financière garantie.",
+          "items": [
+            {
+              "ref": "Question 1 · Identifier le problème",
+              "answer": "Une adolescente risque d’être retirée de l’école parce que son père estime les frais de scolarité trop importants.",
+              "explanation": "Le problème associe une menace sur la poursuite des études et une difficulté financière invoquée. Il ne faut pas inventer une autre cause ou diagnostiquer la famille.",
+              "courseHref": "/programme/edhc/les-devoirs-de-parents-et-l-epanouissement-de-l-enfant",
+              "status": "manual",
+              "sourcePages": [1]
+            },
+            {
+              "ref": "Question 2 · Trois devoirs possibles",
+              "answer": "Assurer l’éducation et accompagner la scolarité ; contribuer à l’entretien de l’enfant ; protéger sa santé et sa sécurité.",
+              "explanation": "Trois devoirs distincts sont proposés. Une autre formulation pertinente peut convenir ; le respect des droits de l’enfant ne dépend pas de ses notes.",
+              "courseHref": "/programme/edhc/les-devoirs-de-parents-et-l-epanouissement-de-l-enfant",
+              "status": "manual",
+              "sourcePages": [1]
+            },
+            {
+              "ref": "Question 3 · Justifier l’aide en cinq lignes au maximum",
+              "answer": "Aider à préserver la scolarité en expliquant son importance et en recherchant avec les adultes une solution aux difficultés, plutôt que promettre une solution financière inexistante.",
+              "explanation": "Le modèle ci-dessous concerne cette question. Il relie le droit à l’éducation, le rôle des parents et une démarche réalisable de dialogue avec l’établissement.",
+              "courseHref": "/programme/edhc/les-devoirs-de-parents-et-l-epanouissement-de-l-enfant",
+              "status": "manual",
+              "sourcePages": [1]
+            }
+          ]
+        }
+      ],
+      "writingModel": [
+        "Je décide de l’aider à poursuivre ses études.",
+        "L’éducation contribue à son développement et à son avenir.",
+        "Les parents ont un rôle d’accompagnement et de protection.",
+        "Il faut écouter les difficultés financières évoquées par son père.",
+        "Un dialogue avec lui et l’établissement peut permettre de rechercher une solution."
+      ],
+      "writingCriteria": [
+        "Ce modèle correspond à l’exercice 3, question 3 ; d’autres justifications cohérentes sont possibles.",
+        "Respecter la limite de cinq lignes dans chacune des deux rédactions demandées.",
+        "Relier une décision à une raison et à un effet, sans se limiter à une liste de valeurs.",
+        "Ne pas inventer une obligation juridique précise, un financement garanti ou des faits absents du sujet."
+      ],
+      "grammarSources": [
+        {
+          "title": "UNICEF — Convention relative aux droits de l’enfant : responsabilités parentales et éducation (articles 18, 27 et 28)",
+          "url": "https://www.unicef.org/child-rights-convention/convention-text"
+        }
+      ]
+    }
+  ]
+}
