@@ -16,17 +16,29 @@ export type Progress = { completed: string[]; skills: Record<string, SkillState>
 
 export const emptyProgress: Progress = { completed: [], skills: {} };
 
+export function validProgress(value: unknown): value is Progress {
+  if (!value || typeof value !== 'object') return false;
+  const p = value as Progress;
+  return Array.isArray(p.completed) && p.completed.every(x => typeof x === 'string') && !!p.skills && typeof p.skills === 'object' && !Array.isArray(p.skills) && Object.values(p.skills).every(x => x && Number.isInteger(x.attempts) && x.attempts >= 0 && Number.isInteger(x.correct) && x.correct >= 0 && x.correct <= x.attempts && Number.isFinite(x.score) && x.score >= 0 && x.score <= 100);
+}
+
 export function loadProgress(): Progress {
   if (typeof window === 'undefined') return emptyProgress;
   try {
-    return JSON.parse(localStorage.getItem('bepc-progress-v2') || JSON.stringify(emptyProgress));
+    const parsed: unknown = JSON.parse(localStorage.getItem('bepc-progress-v2') || JSON.stringify(emptyProgress));
+    return validProgress(parsed) ? parsed : emptyProgress;
   } catch {
     return emptyProgress;
   }
 }
 
 export function saveProgress(progress: Progress) {
-  localStorage.setItem('bepc-progress-v2', JSON.stringify(progress));
+  try {
+    const raw = localStorage.getItem('bepc-progress-v2');
+    if (raw && !validProgress(JSON.parse(raw))) throw new Error('Invalid stored progress');
+    localStorage.setItem('bepc-progress-v2', JSON.stringify(progress));
+    return true;
+  } catch { if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') window.dispatchEvent(new Event('bepc-storage-warning')); return false; }
 }
 
 export function normalize(value: string) {

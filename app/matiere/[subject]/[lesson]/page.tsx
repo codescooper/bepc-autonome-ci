@@ -114,7 +114,7 @@ export default function CoursePage({ params }: { params: Promise<{ subject: stri
           <div className="focusCard mathFocus testCard">
             <div className="contentTag">ENTRAÎNEMENT · CORRECTION VÉRIFIÉE</div>
             <p>Réponds aux exercices. Les réponses vides, incorrectes ou seulement auto-évaluées ne seront pas comptées comme justes.</p>
-            <LessonAssessment lesson={lesson} onComplete={completeAndContinue} />
+            <LessonAssessment key={lesson.subject+':'+lesson.id} lesson={lesson} onComplete={completeAndContinue} />
             <button type="button" onClick={() => setStep(sections.length - 1)}>← Revoir le cours</button>
           </div>
         ) : (

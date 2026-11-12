@@ -1,4 +1,4 @@
-import {richLessons} from './rich-lessons';
+import {richLesson} from './rich-lessons';
 export type CurriculumUnit={id:string;title:string;status:'rich'|'structured'|'reference';note?:string};
 export type CurriculumSubject={id:string;name:string;official:boolean;progression:string;units:CurriculumUnit[];optional?:boolean;warning?:string};
 const slug=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -21,7 +21,23 @@ export const curriculum3e:CurriculumSubject[]=[
 // Les symboles mathématiques peuvent disparaître à la normalisation ASCII (ℝ → rien).
 // Préserver les identifiants existants, tout en distinguant les unités homonymes.
 for(const subject of curriculum3e){const seen=new Set<string>();for(const unit of subject.units){let id=unit.id;let n=2;while(seen.has(id))id=unit.id+'-'+n++;unit.id=id;seen.add(id)}}
-const richKeys=new Set(richLessons.map(l=>l.subject+':'+l.id));
-export const effectiveCurriculum=curriculum3e.map(s=>({...s,units:s.units.map(u=>({...u,status:richKeys.has(s.id+':'+u.id)?'rich' as const:u.status}))}));
+// Le référentiel conserve ses identifiants publics. Ces correspondances explicites
+// relient les anciens identifiants de cours aux titres normalisés du programme.
+// Elles signalent la présence d'un contenu, jamais sa validation pédagogique.
+const lessonAliases:Record<string,string>={
+ 'mathematiques:proprietes-de-thales-dans-un-triangle':'thales',
+ 'mathematiques:equations-et-inequations-dans':'equations-r',
+ 'mathematiques:pyramides-et-cones':'pyramides-cones',
+ 'mathematiques:coordonnees-de-vecteurs':'coordonnees-vecteurs',
+ 'mathematiques:equations-de-droites':'equations-droites',
+ 'mathematiques:equations-et-inequations-dans-2':'equations-rxr',
+ 'francais:uvre-integrale':'oeuvre-integrale',
+ 'physique-chimie:les-defauts-de-l-il-et-leurs-corrections':'les-defauts-de-l-oeil-et-leurs-corrections',
+ 'allemand:begru-en':'begrussen',
+};
+export function curriculumRichLesson(subject:string,unit:string){
+ return richLesson(subject,unit)||richLesson(subject,lessonAliases[subject+':'+unit]||unit);
+}
+export const effectiveCurriculum=curriculum3e.map(s=>({...s,units:s.units.map(u=>({...u,status:curriculumRichLesson(s.id,u.id)?'rich' as const:u.status}))}));
 export const curriculumSubject=(id:string)=>effectiveCurriculum.find(s=>s.id===id);
 export function coverage(){const subjects=effectiveCurriculum.length,units=effectiveCurriculum.reduce((n,s)=>n+s.units.length,0),rich=effectiveCurriculum.reduce((n,s)=>n+s.units.filter(u=>u.status==='rich').length,0);return{subjects,units,rich,percent:units?Math.round(rich/units*100):0}}

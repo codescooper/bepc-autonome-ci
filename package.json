@@ -1,24 +1,25 @@
 {
   "name": "bepc-autonome-ci",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "node tests/smoke.mjs && node tests/coverage.mjs && node tests/progression.mjs && node tests/assessment-result.mjs && node tests/rubric-match.mjs && node tests/order-answer.mjs && node tests/hybrid-grader.mjs",
+    "test": "node tests/smoke.mjs && node tests/coverage.mjs && node tests/progression.mjs && node tests/assessment-result.mjs && node tests/rubric-match.mjs && node tests/order-answer.mjs && node tests/hybrid-grader.mjs && node tests/portable-local-ai.mjs && node tests/pilot-learning.mjs && node tests/backup.mjs && node tests/annales.mjs",
     "check": "npm run test && npm run build",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "package:windows": "node scripts/build-windows.mjs"
   },
   "dependencies": {
+    "@huggingface/transformers": "4.3.2",
     "@types/node": "^24.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "next": "^16.0.0",
+    "next": "16.4.6",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "typescript": "^5.9.0",
-    "@huggingface/transformers": "^3.8.1"
+    "typescript": "^5.9.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.56.0"

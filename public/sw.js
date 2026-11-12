@@ -1,1 +1,11 @@
-const CACHE='bepc-ci-v2';const CORE=['/','/programme','/diagnostic','/progres','/bepc','/dictionnaire','/sante','/mathematiques/calcul-litteral','/matiere/francais','/matiere/physique-chimie','/matiere/svt','/matiere/histoire-geographie','/matiere/anglais','/matiere/edhc'];self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)))});self.addEventListener('activate',e=>{e.waitUntil(Promise.all([caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))),self.clients.claim()]))});self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin!==self.location.origin)return;e.respondWith(caches.match(e.request).then(cached=>{const network=fetch(e.request).then(r=>{if(r&&r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy))}return r}).catch(()=>cached||caches.match('/'));return cached||network}))});
+// Retire the old cache-first worker: it could mix incompatible Next builds.
+// The installed loopback server serves all courses without Internet.
+self.addEventListener('install', () => { self.skipWaiting(); });
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key.startsWith('bepc-ci-')).map(key => caches.delete(key)));
+    await self.clients.claim();
+    await self.registration.unregister();
+  })());
+});

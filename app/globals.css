@@ -44,3 +44,40 @@ button{touch-action:manipulation}button:disabled{cursor:not-allowed;opacity:.45!
 .vectorNotation{position:relative;display:inline-block;padding-top:.15em;white-space:nowrap;font-style:italic}.vectorNotation::before{content:'';position:absolute;left:0;right:0;top:.06em;border-top:1.5px solid currentColor}.vectorNotation::after{content:'';position:absolute;right:0;top:calc(.06em - 3px);width:5px;height:5px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
 
 .assessmentPanel{margin-top:20px;padding:18px;border:1px solid #d8e0da;border-radius:12px;background:#f8faf8}.assessmentPanel h3{margin:8px 0 14px}.assessmentPanel button{margin-top:12px}.assessmentOptions{display:grid;gap:8px;margin:15px 0}.assessmentOptions label{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid #d4ded6;border-radius:8px;cursor:pointer}.assessmentFeedback{margin-top:15px;padding:14px;background:#eef4ef;border-radius:9px;line-height:1.5}.assessmentFeedback label{display:flex;align-items:center;gap:9px}
+
+/* Local AI follows the existing green/orange learning workspace. */
+.assessmentAI{display:flex;flex-wrap:wrap;gap:8px 12px;padding:14px 0;align-items:center}
+.assessmentAI p,.assessmentAI small{flex-basis:100%;margin:0;line-height:1.5}
+.assessmentAI button,.qwenChat button,.assessmentFeedback button{min-height:44px;padding:10px 14px;border:1px solid #859c8c;border-radius:6px;background:#fff;color:#173d2b;cursor:pointer}
+.qwenChat{margin:12px 0;padding:14px;border:1px solid #bdcdbf;border-radius:8px;background:#fff;min-width:0}
+.qwenChat summary{cursor:pointer;font-weight:700;color:#173d2b;min-height:32px;padding:6px 0}
+.qwenChat p{font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.qwenChat label{display:block;font-weight:700;font-size:14px;margin:12px 0 8px}
+.qwenChat textarea{font:inherit;width:100%;resize:vertical;min-height:90px;padding:12px;border:1px solid #859c8c;border-radius:6px;background:#fff;color:#172019}
+.qwenChat textarea:focus-visible,.qwenChat summary:focus-visible{outline:3px solid #e68a3f;outline-offset:3px}
+.qwenChatActions{display:flex;gap:8px;flex-wrap:wrap}
+.qwenMessages{max-height:300px;overflow-y:auto;overscroll-behavior:contain}
+.qwenMessage{margin:10px 0;padding:12px;background:#eef4ef;border-radius:7px;overflow-wrap:anywhere}
+.qwenMessage.user{background:#f4f2e9}
+.qwenMessage p,.qwenAdvice p{white-space:pre-wrap;margin:6px 0}
+.qwenAdvice{padding:14px;border-left:3px solid #b05c24;background:#fff8ef;margin:12px 0}
+.correctionSource{color:#173d2b}
+@media(max-width:500px){.assessmentAI button,.qwenChatActions button{width:100%}.assessmentPanel{padding:12px}.qwenChat{padding:10px}}
+
+/* Pilot: local sources, staged hints and learning evidence. */
+.pilotTag{font-size:13px;color:#173d2b}.pilotUnits{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.pilotUnits a{padding:12px;border:1px solid #859c8c;border-radius:6px;color:#173d2b;background:#eef4ef;min-height:44px}
+.pilotSearch,.pilotHistory,.pilotHints{margin:16px 0;padding:16px;border:1px solid #bdcdbf;border-radius:8px;background:#fff;min-width:0;overflow-wrap:anywhere}.pilotHints{background:#fff8ef;border-color:#d6bc9e}.pilotHints ol{padding-left:22px}.pilotHints li{margin:12px 0}.pilotHints li p{margin:6px 0;line-height:1.5}
+.pilotSearch form{display:grid;gap:8px}.pilotSearch label{font-size:14px;font-weight:bold}.pilotSearch input,.pilotSearch select{width:100%;min-height:44px;min-width:0;font:inherit;border:1px solid #859c8c;border-radius:6px;background:#fff;padding:10px;color:#172019}
+.pilotActions{display:flex;gap:8px;flex-wrap:wrap}.pilotSearch button,.pilotHistory button,.pilotHints button{min-height:44px;padding:10px 14px;border:1px solid #859c8c;border-radius:6px;background:#fff;color:#173d2b;cursor:pointer}
+.pilotSources{margin:12px 0;font-size:14px}.pilotSources ul,.pilotHistory ul{padding:0;list-style:none;display:grid;gap:10px}.pilotSources details,.pilotHistory details{padding:10px;border:1px solid #d8e0da;border-radius:6px;min-width:0}.pilotSources summary,.pilotHistory summary,.pilotTools>summary{cursor:pointer;min-height:32px;padding:6px 0;line-height:1.5;overflow-wrap:anywhere}.pilotSources blockquote{margin:12px 0;border-left:3px solid #859c8c;padding-left:12px;white-space:pre-line;line-height:1.6}.pilotSources small{display:block;overflow-wrap:anywhere;color:#536057}.pilotSources a{display:inline-block;color:#173d2b;margin-top:8px;min-height:32px;padding:6px 0}.pilotTools{margin:12px 0}.pilotClear{margin-top:12px;padding:12px;background:#fff8ef}.pilotClear button{margin-right:8px}
+.pilotSearch select:focus-visible,.pilotTools summary:focus-visible,.pilotSources summary:focus-visible,.pilotHistory summary:focus-visible{outline:3px solid #e68a3f;outline-offset:3px}
+@media(max-width:500px){.pilotSearch,.pilotHistory,.pilotHints{padding:10px}.pilotActions button,.pilotUnits a{width:100%}.pilotHub h1{font-size:28px}}
+
+/* Installation and revision library: retain the existing green/cream direction. */
+.annalesFilters{display:flex;flex-wrap:wrap;gap:20px;margin:24px 0}.annalesFilters label{display:grid;gap:8px;font-weight:600}.annalesFilters select{max-width:100%;min-height:44px;padding:10px;border:1px solid #b9c7bd;border-radius:8px;background:#fff;color:#173d2b;font:inherit}
+.annalesList{display:grid;gap:24px}.annalesList article{border:1px solid #d4ded7;border-radius:14px;padding:24px;background:#fff;min-width:0}.annalesList h2{margin:8px 0 16px}.annalesList details{margin:20px 0}.annalesList summary{cursor:pointer;padding:12px 0;min-height:44px}.annalesList li{margin:12px 0}.annalesList li small{display:block;margin-top:5px;color:#4a5d52}.annalesActions{display:flex;flex-wrap:wrap;gap:20px;align-items:center}.annalesActions a{min-height:44px;padding:10px 12px}.annalesList p,.annalesList a,.keyBox p{overflow-wrap:anywhere}.startSteps{padding-left:24px}.startSteps li{padding:8px 0 24px}.storageNotice{padding:16px 24px;background:#fff0d5;border-bottom:2px solid #995500;color:#593500;position:relative;z-index:5}.backupControls small{overflow-wrap:anywhere}.mathFocus label{display:block;margin:16px 0 8px}.practiceCorrections li{margin-bottom:24px}
+@media(max-width:600px){.annalesList article{padding:16px}.annalesFilters label,.annalesFilters select{width:100%}.annalesActions{align-items:stretch;flex-direction:column}}
+
+.archiveDirectory{margin:24px 0;padding:16px;border:1px solid #b9c7bd;border-radius:12px}.archiveDirectory summary{cursor:pointer;min-height:44px}.archiveDirectory a{display:inline-flex;align-items:center;padding:10px;min-height:44px}
+
+.annalesScreen,.guideScreen{display:block;overflow-y:auto}.annalesScreen>.screenHead,.guideScreen>.screenHead{margin-bottom:24px}.guideScreen .focusCard{overflow:visible;justify-content:flex-start}.homeScreen{display:flex;flex-direction:column}.homeScreen>.screenHead,.homeScreen>.warning{flex-shrink:0}.homeScreen>.homeBody{flex:1;overflow-y:auto}.curriculumUnit{justify-content:flex-start}.sideNav{overflow-y:auto}.sideNav>a{flex-shrink:0}.storageNotice{position:fixed;bottom:16px;left:16px;right:16px;max-height:45dvh;overflow:auto;z-index:1000;border:2px solid #995500;border-radius:12px;box-shadow:0 4px 20px #0003}.storageNotice button{display:block;min-height:44px;margin-top:12px;padding:10px 16px}

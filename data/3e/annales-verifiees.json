@@ -1,0 +1,642 @@
+{
+  "schema_version": "1.0.0",
+  "country": "CI",
+  "exam": "BEPC",
+  "verified_on": "2026-11-12",
+  "complete": false,
+  "coverage_note": "Sélection de scans consultés. Cet index ne contient pas toutes les années, zones ou matières du BEPC. Les liens nécessitent une connexion ; aucune copie des PDF externes n’est intégrée au logiciel.",
+  "annales": [
+    {
+      "id": "ci-bepc-2025-maths-zone1",
+      "subject": "mathematiques",
+      "subject_name": "Mathématiques",
+      "year": 2025,
+      "zone": 1,
+      "kind": "historical_exam_scan",
+      "title": "BEPC 2025 · Mathématiques · Zone 1",
+      "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2025/21567-preuve-et-corrige-de-mathematiques-bepc-session-2025-zone-1/file#page=1",
+      "source_page": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2025/",
+      "host": "Fomesoutra",
+      "original_publisher": "MEN / Direction des Examens et Concours (en-tête du document)",
+      "verified_on": "2026-11-12",
+      "verification": "subject_and_correction_headers_visually_checked",
+      "pages": 7,
+      "subject_pages": [
+        1,
+        2
+      ],
+      "correction": {
+        "status": "included_scan",
+        "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2025/21567-preuve-et-corrige-de-mathematiques-bepc-session-2025-zone-1/file#page=3",
+        "starts_page": 3,
+        "authority": "Scan portant un en-tête DECO, republié par un tiers ; authenticité non confirmée auprès de la DECO."
+      },
+      "course_links": [
+        {
+          "unit": "calcul-litteral",
+          "title": "Calcul littéral",
+          "href": "/programme/mathematiques/calcul-litteral",
+          "evidence": "Exercices 1 et 5 : développement et factorisation"
+        },
+        {
+          "unit": "racines-carrees",
+          "title": "Racines carrées",
+          "href": "/programme/mathematiques/racines-carrees",
+          "evidence": "Exercice 5 : calcul avec √3"
+        },
+        {
+          "unit": "equations-de-droites",
+          "title": "Équations de droites",
+          "href": "/programme/mathematiques/equations-de-droites",
+          "evidence": "Exercice 3 : droite perpendiculaire"
+        },
+        {
+          "unit": "angles-inscrits",
+          "title": "Angles inscrits",
+          "href": "/programme/mathematiques/angles-inscrits",
+          "evidence": "Exercice 4 : angles dans le cercle"
+        },
+        {
+          "unit": "statistique",
+          "title": "Statistique",
+          "href": "/programme/mathematiques/statistique",
+          "evidence": "Exercice 6 : effectifs, pourcentage et masse moyenne"
+        }
+      ],
+      "local_copy": false,
+      "verified_sha256": "78d936fd8d93003d26347a22419e4bfd208d1f9ee5fdc34df90eee15feb5521a"
+    },
+    {
+      "id": "ci-bepc-2025-pc-zone1",
+      "subject": "physique-chimie",
+      "subject_name": "Physique-Chimie",
+      "year": 2025,
+      "zone": 1,
+      "kind": "historical_exam_scan",
+      "title": "BEPC 2025 · Physique-Chimie · Zone 1",
+      "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2025/21568-preuve-et-corrige-de-physique-chimie-bepc-session-2025-zone-1/file#page=1",
+      "source_page": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2025/",
+      "host": "Fomesoutra",
+      "original_publisher": "MEN / Direction des Examens et Concours (en-tête du document)",
+      "verified_on": "2026-11-12",
+      "verification": "subject_and_correction_headers_visually_checked",
+      "pages": 7,
+      "subject_pages": [
+        1,
+        2
+      ],
+      "correction": {
+        "status": "included_scan",
+        "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2025/21568-preuve-et-corrige-de-physique-chimie-bepc-session-2025-zone-1/file#page=3",
+        "starts_page": 3,
+        "authority": "Scan portant un en-tête DECO, republié par un tiers ; authenticité non confirmée auprès de la DECO."
+      },
+      "course_links": [
+        {
+          "unit": "masse-et-poids-d-un-corps",
+          "title": "Masse et poids",
+          "href": "/programme/physique-chimie/masse-et-poids-d-un-corps",
+          "evidence": "Exercice 1 : grandeurs et instruments"
+        },
+        {
+          "unit": "energie-mecanique",
+          "title": "Énergie mécanique",
+          "href": "/programme/physique-chimie/energie-mecanique",
+          "evidence": "Exercice 1 : énergie cinétique et potentielle"
+        },
+        {
+          "unit": "travail-et-puissance-mecaniques",
+          "title": "Travail et puissance",
+          "href": "/programme/physique-chimie/travail-et-puissance-mecaniques",
+          "evidence": "Exercice 1 : expression du travail et puissance"
+        },
+        {
+          "unit": "les-alcanes",
+          "title": "Alcanes",
+          "href": "/programme/physique-chimie/les-alcanes",
+          "evidence": "Exercice 1 : définition"
+        },
+        {
+          "unit": "les-defauts-de-l-il-et-leurs-corrections",
+          "title": "Défauts de l’œil",
+          "href": "/programme/physique-chimie/les-defauts-de-l-il-et-leurs-corrections",
+          "evidence": "Exercice 2 : vergence et correction optique"
+        },
+        {
+          "unit": "electrolyse-et-synthese-de-l-eau",
+          "title": "Électrolyse et synthèse de l’eau",
+          "href": "/programme/physique-chimie/electrolyse-et-synthese-de-l-eau",
+          "evidence": "Exercice 3 : expériences et volumes gazeux"
+        }
+      ],
+      "local_copy": false,
+      "verified_sha256": "5517ffa8e8f91df1da1ec87269c85a68d27b87d8d886e70abae2f85cdfcaa012"
+    },
+    {
+      "id": "ci-bepc-2025-espagnol-zone1",
+      "subject": "espagnol",
+      "subject_name": "Espagnol LV2",
+      "year": 2025,
+      "zone": 1,
+      "kind": "historical_exam_scan",
+      "title": "BEPC 2025 · Espagnol LV2 · Zone 1",
+      "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2025/21560-bepc-2025-espagnol-zone-1-sujet-corrige-cote-divoire-by-tehua/file#page=1",
+      "source_page": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2025/",
+      "host": "Fomesoutra",
+      "original_publisher": "MEN / Direction des Examens et Concours (en-tête du document)",
+      "verified_on": "2026-11-12",
+      "verification": "subject_and_correction_headers_visually_checked",
+      "pages": 7,
+      "subject_pages": [
+        1,
+        2
+      ],
+      "correction": {
+        "status": "included_scan",
+        "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2025/21560-bepc-2025-espagnol-zone-1-sujet-corrige-cote-divoire-by-tehua/file#page=3",
+        "starts_page": 3,
+        "authority": "Scan portant un en-tête DECO, republié par un tiers ; authenticité non confirmée auprès de la DECO."
+      },
+      "course_links": [
+        {
+          "unit": "l-echange-d-information",
+          "title": "Échange d’information",
+          "href": "/programme/espagnol/l-echange-d-information",
+          "evidence": "Compréhension écrite : retrouver les informations explicites du texte"
+        }
+      ],
+      "local_copy": false,
+      "verified_sha256": "57cd8dbe40b2cb344dd7aee24c29efb8c324f9d99513283e38322877f87c5cea"
+    },
+    {
+      "id": "ci-bepc-2025-hg-zone1",
+      "subject": "histoire-geographie",
+      "subject_name": "Histoire-Géographie",
+      "year": 2025,
+      "zone": 1,
+      "kind": "historical_exam_scan",
+      "title": "BEPC 2025 · Histoire-Géographie · Zone 1",
+      "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2025/21566-preuve-et-corrige-dhistoire-geographie-bepc-session-2025-zone-1/file#page=1",
+      "source_page": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2025/",
+      "host": "Fomesoutra",
+      "original_publisher": "MEN / Direction des Examens et Concours (en-tête du document)",
+      "verified_on": "2026-11-12",
+      "verification": "subject_and_correction_headers_visually_checked",
+      "pages": 7,
+      "subject_pages": [
+        1,
+        2
+      ],
+      "correction": {
+        "status": "included_scan",
+        "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2025/21566-preuve-et-corrige-dhistoire-geographie-bepc-session-2025-zone-1/file#page=3",
+        "starts_page": 3,
+        "authority": "Scan portant un en-tête DECO, republié par un tiers ; authenticité non confirmée auprès de la DECO."
+      },
+      "course_links": [
+        {
+          "unit": "le-mouvement-imperialiste-et-la-colonisation-en-cote-d-ivoire",
+          "title": "Impérialisme et colonisation",
+          "href": "/programme/histoire-geographie/le-mouvement-imperialiste-et-la-colonisation-en-cote-d-ivoire",
+          "evidence": "Exercice 1 : définition de l’impérialisme"
+        },
+        {
+          "unit": "l-organisation-des-nations-unies-onu",
+          "title": "ONU",
+          "href": "/programme/histoire-geographie/l-organisation-des-nations-unies-onu",
+          "evidence": "Exercice 1 : mission de l’ONU"
+        },
+        {
+          "unit": "les-causes-les-caracteres-et-les-consequences-de-la-deuxieme-guerre-mondiale",
+          "title": "Deuxième Guerre mondiale",
+          "href": "/programme/histoire-geographie/les-causes-les-caracteres-et-les-consequences-de-la-deuxieme-guerre-mondiale",
+          "evidence": "Exercice 2 : conséquences humaines et économiques"
+        },
+        {
+          "unit": "les-atouts-du-developpement-economique-de-la-cote-d-ivoire",
+          "title": "Atouts économiques ivoiriens",
+          "href": "/programme/histoire-geographie/les-atouts-du-developpement-economique-de-la-cote-d-ivoire",
+          "evidence": "Exercice 1 : classement des atouts"
+        },
+        {
+          "unit": "les-problemes-du-developpement-economique-de-la-cote-d-ivoire",
+          "title": "Problèmes du développement",
+          "href": "/programme/histoire-geographie/les-problemes-du-developpement-economique-de-la-cote-d-ivoire",
+          "evidence": "Exercice 1 : classement des problèmes"
+        }
+      ],
+      "local_copy": false,
+      "verified_sha256": "657a73ac8cef43e75926f26bc5d33d7c69a2a1f70a420b223d8209f77db661dc"
+    },
+    {
+      "id": "ci-bepc-2025-anglais-zone1",
+      "subject": "anglais",
+      "subject_name": "Anglais LV1",
+      "year": 2025,
+      "zone": 1,
+      "kind": "historical_exam_scan",
+      "title": "BEPC 2025 · Anglais LV1 · Zone 1",
+      "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2025/21565-preuve-et-corrige-danglais-bepc-session-2025-zone-1/file#page=1",
+      "source_page": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2025/",
+      "host": "Fomesoutra",
+      "original_publisher": "MEN / Direction des Examens et Concours (en-tête du document)",
+      "verified_on": "2026-11-12",
+      "verification": "subject_and_correction_headers_visually_checked",
+      "pages": 5,
+      "subject_pages": [
+        1,
+        2
+      ],
+      "correction": {
+        "status": "included_scan",
+        "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2025/21565-preuve-et-corrige-danglais-bepc-session-2025-zone-1/file#page=3",
+        "starts_page": 3,
+        "authority": "Scan portant un en-tête DECO, republié par un tiers ; authenticité non confirmée auprès de la DECO."
+      },
+      "course_links": [
+        {
+          "unit": "city-or-village",
+          "title": "City or village?",
+          "href": "/programme/anglais/city-or-village",
+          "evidence": "Reading, Language in Use et Writing : comparaison ville-village"
+        }
+      ],
+      "local_copy": false,
+      "verified_sha256": "9438be97ad673b0ebaa1f7708cdcaa3e94e91ef6b1d2b9a5409c8fdc29f4e341"
+    },
+    {
+      "id": "ci-bepc-2025-edhc-zone1",
+      "subject": "edhc",
+      "subject_name": "EDHC",
+      "year": 2025,
+      "zone": 1,
+      "kind": "historical_exam_scan",
+      "title": "BEPC 2025 · EDHC · Zone 1",
+      "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2025/21564-preuve-deducation-aux-droits-de-lhomme-et-a-la-citoyennete-bepc-2025-zone-1-cote-divoire/file#page=1",
+      "source_page": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2025/",
+      "host": "Fomesoutra",
+      "original_publisher": "MEN / Direction des Examens et Concours (en-tête du document)",
+      "verified_on": "2026-11-12",
+      "verification": "subject_header_visually_checked",
+      "pages": 1,
+      "subject_pages": [
+        1
+      ],
+      "correction": {
+        "status": "absent_in_checked_file",
+        "url": null,
+        "starts_page": null,
+        "authority": "Le fichier consulté ne contient que le sujet ; aucun corrigé n’est fourni dans cet index pour ce sujet."
+      },
+      "course_links": [
+        {
+          "unit": "le-projet-d-entreprise",
+          "title": "Projet d’entreprise",
+          "href": "/programme/edhc/le-projet-d-entreprise",
+          "evidence": "Exercice 1 : ordonner les étapes d’un projet"
+        },
+        {
+          "unit": "l-utilisation-rationnelle-des-biens-publics",
+          "title": "Biens publics",
+          "href": "/programme/edhc/l-utilisation-rationnelle-des-biens-publics",
+          "evidence": "Exercice 2 : définition et règles de gestion"
+        },
+        {
+          "unit": "les-devoirs-de-parents-et-l-epanouissement-de-l-enfant",
+          "title": "Devoirs des parents",
+          "href": "/programme/edhc/les-devoirs-de-parents-et-l-epanouissement-de-l-enfant",
+          "evidence": "Exercice 3 : scolarité et devoirs des parents"
+        }
+      ],
+      "local_copy": false,
+      "verified_sha256": "4f685dff2549163c5fc06441e43201e920210bc6157291ad694887a099ab4535"
+    },
+    {
+      "id": "ci-bepc-2025-svt-zone1",
+      "subject": "svt",
+      "subject_name": "SVT",
+      "year": 2025,
+      "zone": 1,
+      "kind": "historical_exam_scan",
+      "title": "BEPC 2025 · SVT · Zone 1",
+      "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2025/21562-bepc-2025-svt-zone-1-sujet-corrige-cote-divoire-by-tehua/file#page=1",
+      "source_page": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2025/",
+      "host": "Fomesoutra",
+      "original_publisher": "MEN / Direction des Examens et Concours (en-tête du document)",
+      "verified_on": "2026-11-12",
+      "verification": "subject_and_correction_headers_visually_checked",
+      "pages": 6,
+      "subject_pages": [
+        1,
+        2
+      ],
+      "correction": {
+        "status": "included_scan",
+        "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2025/21562-bepc-2025-svt-zone-1-sujet-corrige-cote-divoire-by-tehua/file#page=3",
+        "starts_page": 3,
+        "authority": "Scan portant un en-tête DECO, republié par un tiers ; authenticité non confirmée auprès de la DECO."
+      },
+      "course_links": [
+        {
+          "unit": "les-grossesses-precoces-et-les-moyens-de-prevention",
+          "title": "Grossesses précoces",
+          "href": "/programme/svt/les-grossesses-precoces-et-les-moyens-de-prevention",
+          "evidence": "Exercice 1 : conséquences"
+        },
+        {
+          "unit": "l-infection-au-vih",
+          "title": "Infection au VIH",
+          "href": "/programme/svt/l-infection-au-vih",
+          "evidence": "Exercice 1 : voies de transmission"
+        },
+        {
+          "unit": "les-relations-sols-plantes",
+          "title": "Relations sols-plantes",
+          "href": "/programme/svt/les-relations-sols-plantes",
+          "evidence": "Exercice 2 : propriétés des sols et végétaux"
+        },
+        {
+          "unit": "la-circulation-sanguine",
+          "title": "Circulation sanguine",
+          "href": "/programme/svt/la-circulation-sanguine",
+          "evidence": "Exercice 3 : annoter un schéma et expliquer le trajet du sang"
+        }
+      ],
+      "local_copy": false,
+      "verified_sha256": "2de58fc5ef9aa2e1163d40891cd3fa2d6814863e272a76bb0b3b71907652948c"
+    },
+    {
+      "id": "ci-bepc-2025-francais-zone3",
+      "subject": "francais",
+      "subject_name": "Composition française",
+      "year": 2025,
+      "zone": 3,
+      "kind": "historical_exam_scan",
+      "title": "BEPC 2025 · Composition française · Zone 3",
+      "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-3/2025-2/21583-preuve-et-corrige-de-composition-francaise-bepc-session-2025-zone-3/file#page=1",
+      "source_page": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-3/2025-2",
+      "host": "Fomesoutra",
+      "original_publisher": "MEN / Direction des Examens et Concours (en-tête du document)",
+      "verified_on": "2026-11-12",
+      "verification": "subject_and_correction_headers_visually_checked",
+      "pages": 7,
+      "subject_pages": [
+        1
+      ],
+      "correction": {
+        "status": "included_scan",
+        "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-3/2025-2/21583-preuve-et-corrige-de-composition-francaise-bepc-session-2025-zone-3/file#page=2",
+        "starts_page": 2,
+        "authority": "Scan portant un en-tête DECO, republié par un tiers ; authenticité non confirmée auprès de la DECO."
+      },
+      "course_links": [
+        {
+          "unit": "le-texte-argumentatif",
+          "title": "Texte argumentatif",
+          "href": "/programme/francais/le-texte-argumentatif",
+          "evidence": "Premier sujet : réfuter une thèse sur les activités sportives"
+        },
+        {
+          "unit": "le-resume-du-texte-argumentatif",
+          "title": "Résumé du texte argumentatif",
+          "href": "/programme/francais/le-resume-du-texte-argumentatif",
+          "evidence": "Deuxième sujet : texte sur les forêts à résumer"
+        }
+      ],
+      "local_copy": false,
+      "verified_sha256": "b9432952efffaeb9d06dcbd4d691ac24067fcf509c15958b45266150bec9e2f7"
+    }
+  ],
+  "resources": [
+    {
+      "id": "dpfc-format-bepc-maths",
+      "subject": "mathematiques",
+      "kind": "exam_format",
+      "title": "Format DPFC de l’épreuve de mathématiques au BEPC",
+      "url": "https://dpfc-ci.net/formats_evaluations/maths/Format%20de%20l'%C3%A9preuve%20du%20BEPC%20en%20maths.pdf",
+      "source_page": "https://dpfc-ci.net/documents/format-devaluations/",
+      "publisher": "DPFC",
+      "document_year": 2019,
+      "exam_year": null,
+      "correction": {
+        "status": "not_applicable"
+      },
+      "note": "Format de conception en six exercices, durée 2 h. Ce document n’est pas une annale de session."
+    }
+  ],
+  "sources": [
+    {
+      "id": "dpfc-programmes",
+      "title": "Programmes éducatifs et guides d’exécution du secondaire",
+      "url": "https://dpfc-ci.net/documents/programmes-educatifs-et-guides-dexecution/programmes-educatifs-et-guides-dexecution-du-secondaire/",
+      "publisher": "DPFC"
+    },
+    {
+      "id": "ecole-ci",
+      "title": "Mon École à la Maison",
+      "url": "https://ecole-ci.org/",
+      "publisher": "MENA",
+      "access": "Connexion élève ou visiteur requise pour les cours, pas d’archive historique publique vérifiée dans cet audit."
+    }
+  ],
+  "archives": [
+    {
+      "id": "fomesoutra-bepc-ci",
+      "title": "Banque de sujets du BEPC — Côte d’Ivoire",
+      "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire",
+      "host": "Fomesoutra",
+      "verified_on": "2026-11-12",
+      "verification": "directory_links_observed_only",
+      "complete": false,
+      "note": "Accès aux dossiers affichés 2013 à 2026 dans les trois zones. Les sujets, années réelles et corrigés de chacun des dossiers ne sont pas tous vérifiés ; certains dossiers peuvent être incomplets ou contenir des ressources d’un autre pays. Vérifier l’en-tête Côte d’Ivoire, la session et la zone du PDF.",
+      "zones": [
+        {
+          "zone": 1,
+          "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1",
+          "years": [
+            {
+              "year": 2026,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2026-1"
+            },
+            {
+              "year": 2025,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2025"
+            },
+            {
+              "year": 2024,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2024"
+            },
+            {
+              "year": 2023,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2023"
+            },
+            {
+              "year": 2022,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2022"
+            },
+            {
+              "year": 2021,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2021"
+            },
+            {
+              "year": 2020,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2020"
+            },
+            {
+              "year": 2019,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2019"
+            },
+            {
+              "year": 2018,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2018"
+            },
+            {
+              "year": 2017,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2017"
+            },
+            {
+              "year": 2016,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2016"
+            },
+            {
+              "year": 2015,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2015"
+            },
+            {
+              "year": 2014,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2014"
+            },
+            {
+              "year": 2013,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-1/2006"
+            }
+          ]
+        },
+        {
+          "zone": 2,
+          "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-2",
+          "years": [
+            {
+              "year": 2026,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-2/2026-2"
+            },
+            {
+              "year": 2025,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-2/2025-1"
+            },
+            {
+              "year": 2024,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-2/2024-1"
+            },
+            {
+              "year": 2023,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-2/2023-1"
+            },
+            {
+              "year": 2022,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-2/2022-1"
+            },
+            {
+              "year": 2021,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-2/2021-1"
+            },
+            {
+              "year": 2020,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-2/2020-1"
+            },
+            {
+              "year": 2019,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-2/2019-1"
+            },
+            {
+              "year": 2018,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-2/2018-1"
+            },
+            {
+              "year": 2017,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-2/2017-1"
+            },
+            {
+              "year": 2016,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-2/2016-1"
+            },
+            {
+              "year": 2015,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-2/2015-1"
+            },
+            {
+              "year": 2014,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-2/2014-1"
+            },
+            {
+              "year": 2013,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-2/2013"
+            }
+          ]
+        },
+        {
+          "zone": 3,
+          "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-3",
+          "years": [
+            {
+              "year": 2026,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-3/2026-3"
+            },
+            {
+              "year": 2025,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-3/2025-2"
+            },
+            {
+              "year": 2024,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-3/2024-2"
+            },
+            {
+              "year": 2023,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-3/2023-4"
+            },
+            {
+              "year": 2022,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-3/2022-2"
+            },
+            {
+              "year": 2021,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-3/2021-2"
+            },
+            {
+              "year": 2020,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-3/2020-2"
+            },
+            {
+              "year": 2019,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-3/2019-2"
+            },
+            {
+              "year": 2018,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-3/2018-2"
+            },
+            {
+              "year": 2017,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-3/2017-2"
+            },
+            {
+              "year": 2016,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-3/2016-2"
+            },
+            {
+              "year": 2015,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-3/2015-2"
+            },
+            {
+              "year": 2014,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-3/2014-2"
+            },
+            {
+              "year": 2013,
+              "url": "https://www.fomesoutra.com/bepc/banque-de-sujets-du-bepc-cote-divoire/zone-3/2013-1"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

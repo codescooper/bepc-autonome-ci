@@ -1,8 +1,13 @@
 export type ReviewCard={id:string;front:string;back:string;skill:string;subject:string;due:string;interval:number;ease:number;repetitions:number};
 export type GameState={xp:number;streak:number;lastStudyDay:string|null;reviews:ReviewCard[];history:{date:string;score:number;skill:string}[]};
 export const emptyGame:GameState={xp:0,streak:0,lastStudyDay:null,reviews:[],history:[]};
-export function loadGame():GameState{if(typeof window==='undefined')return emptyGame;try{return {...emptyGame,...JSON.parse(localStorage.getItem('bepc-game-v1')||'{}')}}catch{return emptyGame}}
-export function saveGame(g:GameState){localStorage.setItem('bepc-game-v1',JSON.stringify(g))}
+export function validGame(value: unknown): value is GameState {
+ if (!value || typeof value !== 'object') return false;
+ const g = value as GameState;
+ return Number.isInteger(g.xp) && g.xp >= 0 && Number.isInteger(g.streak) && g.streak >= 0 && (g.lastStudyDay === null || (typeof g.lastStudyDay === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(g.lastStudyDay))) && Array.isArray(g.reviews) && g.reviews.every(c => c && ['id','front','back','skill','subject','due'].every(k => typeof c[k as keyof ReviewCard] === 'string') && /^\d{4}-\d{2}-\d{2}$/.test(c.due) && Number.isFinite(c.interval) && c.interval >= 0 && Number.isFinite(c.ease) && c.ease > 0 && Number.isInteger(c.repetitions) && c.repetitions >= 0) && Array.isArray(g.history) && g.history.every(h => h && typeof h.skill === 'string' && Number.isFinite(Date.parse(h.date)) && Number.isFinite(h.score) && h.score >= 0 && h.score <= 100);
+}
+export function loadGame():GameState{if(typeof window==='undefined')return emptyGame;try{const parsed: unknown = JSON.parse(localStorage.getItem('bepc-game-v1')||JSON.stringify(emptyGame));return validGame(parsed)?parsed:emptyGame}catch{return emptyGame}}
+export function saveGame(g:GameState){try{const raw=localStorage.getItem('bepc-game-v1');if(raw&&!validGame(JSON.parse(raw)))throw Error('Invalid stored game');localStorage.setItem('bepc-game-v1',JSON.stringify(g));return true;}catch{if(typeof window!=='undefined'&&typeof window.dispatchEvent==='function')window.dispatchEvent(new Event('bepc-storage-warning'));return false;}}
 const day=(d=new Date())=>d.toISOString().slice(0,10);const addDays=(n:number)=>{const d=new Date();d.setDate(d.getDate()+n);return day(d)};
 export function reward(g:GameState,correct:boolean,skill:string):GameState{const today=day(),y=new Date();y.setDate(y.getDate()-1);const streak=g.lastStudyDay===today?g.streak:g.lastStudyDay===day(y)?g.streak+1:1;return {...g,xp:g.xp+(correct?10:2),streak,lastStudyDay:today,history:[...g.history,{date:new Date().toISOString(),score:correct?100:0,skill}].slice(-300)}}
 export function scheduleCard(g:GameState,card:Omit<ReviewCard,'due'|'interval'|'ease'|'repetitions'>):GameState{if(g.reviews.some(r=>r.id===card.id))return g;return {...g,reviews:[...g.reviews,{...card,due:day(),interval:1,ease:2.5,repetitions:0}]}}
