@@ -29,7 +29,7 @@ function openBrowser() {
 function ownedProcess(record) {
   if (!Number.isInteger(record?.pid) || record.pid <= 0 || !/^[a-f0-9]{48}$/.test(record.token || '')) return false;
   // A PID alone can be reused: also verify the executable, runner and random token.
-  const script = '$p = Get-CimInstance Win32_Process -Filter ("ProcessId=" + $env:BEPC_VERIFY_PID); if ($p) { $p | Select-Object ExecutablePath,CommandLine | ConvertTo-Json -Compress }';
+  const script = '[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false); $ProgressPreference = "SilentlyContinue"; $p = Get-CimInstance Win32_Process -Filter ("ProcessId=" + $env:BEPC_VERIFY_PID); if ($p) { $p | Select-Object ExecutablePath,CommandLine | ConvertTo-Json -Compress }';
   try {
     const output = execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', script], {
       env: { ...process.env, BEPC_VERIFY_PID: String(record.pid) }, windowsHide: true, encoding: 'utf8', timeout: 15000,
@@ -56,6 +56,11 @@ function stop() {
 async function start() {
   const existing = await currentServer();
   if (existing?.app === metadata.app && existing?.buildId === metadata.buildId) {
+    let record;
+    try { record = JSON.parse(fs.readFileSync(stateFile, 'utf8')); } catch { /* A different copy may own this address. */ }
+    if (!ownedProcess(record)) {
+      throw new Error('Une autre copie de BEPC est deja ouverte. Arrete-la avec son propre fichier Arreter BEPC.cmd, ou redemarre le PC, puis ouvre BEPC Autonome sur le Bureau.');
+    }
     console.log('BEPC Autonome est deja accessible : ' + address);
     openBrowser();
     return;

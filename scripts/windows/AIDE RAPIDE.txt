@@ -1,0 +1,44 @@
+BEPC AUTONOME - COMMENCER ICI
+============================
+
+Ouvre "00 - COMMENCER ICI.html" pour le guide complet et illustre
+par etapes. Il se lit dans ton navigateur, meme sans Internet.
+
+PREMIERE FOIS SUR CE PC
+1. Si tu as un ZIP : clic droit > Extraire tout > Extraire.
+2. Ouvre le dossier extrait "BEPC Autonome".
+3. Double-clique "Installer sur ce PC.cmd".
+4. Attends "Installation terminee", puis appuie sur une touche.
+5. Sur le Bureau, double-clique "BEPC Autonome".
+6. Quand l'accueil apparait, tu peux retirer la cle USB.
+
+TOUS LES JOURS
+1. Ouvre "BEPC Autonome" sur le Bureau.
+2. Cours : Espagnol LV2 > choisis ta lecon.
+3. Annales : Annales et corriges > Espagnol LV2 > choisis l'annee.
+4. Travaille le sujet sur papier, puis ouvre le corrige.
+   Espagnol 2025 : sujet pages 1-2, corrige a partir de la page 3.
+   Espagnol 2023/2024 : proposition commentee non officielle a deplier.
+5. Reprends les cours associes a tes erreurs.
+6. A la fin, ouvre "Arreter BEPC Autonome" sur le Bureau.
+
+GARDER TES PROGRES
+Toujours le meme navigateur et le meme profil, sans mode prive.
+Chaque semaine : Sauvegarder > retrouve le fichier
+bepc-sauvegarde-AAAA-MM-JJ.json dans Telechargements > copie-le sur
+la cle USB, dans un dossier "Mes sauvegardes BEPC".
+Copier le programme seul ne sauvegarde pas tes resultats.
+
+SANS INTERNET
+Les cours, exercices, 10 PDF installes et leurs corrections sont inclus.
+Qwen est facultatif et son modele n'est pas dans le paquet.
+Les liens Source et les autres archives demandent Internet.
+
+SI LA PAGE NE S'OUVRE PAS
+Relance BEPC Autonome sur le Bureau et ouvre cette adresse exacte :
+http://127.0.0.1:3000/
+Si le probleme reste, conserve le message et demande de l'aide a la
+personne qui t'a donne la cle. Ne desactive pas les protections Windows.
+
+Garde le dossier entier. Ne deplace pas l'installation pendant qu'elle
+fonctionne. Aucun compte, abonnement ou outil technique n'est necessaire.

@@ -1,6 +1,6 @@
 // Run on Windows after building a ZIP. The archive, not the source dev server,
 // is used for every HTTP request. Leave it running for browser acceptance tests.
-import { readFile, writeFile, mkdtemp, readdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdtemp, readdir, realpath } from 'node:fs/promises';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -8,8 +8,11 @@ import { importTS } from '../tests/helpers/load-ts.mjs';
 
 const archive = path.resolve(process.argv[2] || '');
 if (!archive.endsWith('.zip')) throw new Error('Usage : node scripts/verify-windows-package.mjs CHEMIN.zip');
-const extracted = await mkdtemp(path.join(path.dirname(archive), 'verification-paquet-'));
-execFileSync('tar.exe', ['-x', '-f', archive, '-C', extracted], { windowsHide: true, stdio: 'inherit' });
+const extractionRoot = await mkdtemp(path.join(path.dirname(archive), 'verification-paquet-'));
+execFileSync('tar.exe', ['-x', '-f', archive, '-C', extractionRoot], { windowsHide: true, stdio: 'inherit' });
+const archiveRoot = await readdir(extractionRoot);
+// Resolve workspace junctions before launching Windows executables (MAX_PATH).
+const extracted = await realpath(archiveRoot.length === 1 && archiveRoot[0] === 'BEPC Autonome' ? path.join(extractionRoot, archiveRoot[0]) : extractionRoot);
 const inventory = JSON.parse(await readFile(path.join(extracted, 'integrite.json'), 'utf8'));
 for (const entry of inventory) {
   if (entry.file.split('/').some(piece => piece === '..' || piece.startsWith('.env') || ['.git', 'test-results', 'playwright-report'].includes(piece))) throw new Error('Fichier interdit : ' + entry.file);

@@ -2,31 +2,36 @@
 
 ## Première utilisation
 
-1. Copie le ZIP `BEPC-Autonome-Windows-…zip` sur le PC de l’élève, par clé USB si nécessaire.
-2. Clique droit sur le ZIP → **Extraire tout**. Place le dossier dans Documents, à un emplacement où tu peux écrire. Ne lance pas directement depuis l’intérieur du ZIP.
-3. Double-clique sur **Lancer BEPC.cmd**. Le programme ouvre ton navigateur à **http://127.0.0.1:3000/**. Si le navigateur ne s’ouvre pas, recopie cette adresse dans Chrome ou Edge.
-4. Commence par Bien démarrer, les cours d’espagnol ou le sujet original guidé. Le pilote avec sources et indices est à **http://127.0.0.1:3000/pilote**.
+1. Copie **BEPC-USB.zip** sur la clé. Sur le PC de l’élève, clique droit sur le ZIP → **Extraire tout** → **Extraire**. Ouvre le dossier obtenu puis **BEPC Autonome**. Ne lance pas depuis l’intérieur du ZIP.
+2. Ouvre **00 - COMMENCER ICI.html** : c’est le guide par étapes, lisible dans un navigateur sans Internet. Une version courte est dans **AIDE RAPIDE.txt**.
+3. Double-clique sur **Installer sur ce PC.cmd**. Attends **Installation terminée**. Le programme vérifie ses fichiers, les copie dans le compte Windows et crée les raccourcis **BEPC Autonome**, **Guide BEPC Autonome** et **Arreter BEPC Autonome** sur le Bureau. Prévois au moins 500 Mo libres pour extraire et installer.
+4. Double-clique sur **BEPC Autonome** sur le Bureau. L’accueil apparaît à **http://127.0.0.1:3000/**. Tu peux alors retirer la clé ; le programme est sur le PC. Le guide reste accessible par son raccourci.
+5. Choisis **Espagnol LV2** pour les cours, ou **Annales et corrigés**, puis **Espagnol LV2** et une année. Pour 2025, le sujet est aux pages 1–2 du PDF et le corrigé commence page 3. Pour 2023/2024, ouvre la proposition commentée non officielle et déplie les questions.
 
-Aucune installation de Node, de Git, de Python, aucun compte et aucun abonnement ne sont nécessaires. Le paquet contient le moteur Node et les fichiers de l’application. Il doit correspondre à l’architecture Windows indiquée dans son nom (x64 ou arm64). Le serveur n’écoute que sur ton ordinateur ; il n’est pas partagé sur le réseau.
+Sans installation, **Lancer BEPC.cmd** permet aussi de travailler depuis un dossier extrait et accessible en écriture. Si ce dossier est sur la clé, laisse-la branchée jusqu’à l’arrêt. Copier le seul fichier Lancer sur le Bureau ne suffit pas.
+
+L’installation se trouve dans `%LOCALAPPDATA%\BEPC Autonome\versions\…`. Elle ne demande pas les droits administrateur, ne télécharge rien et ne remplace pas les données du navigateur. Elle conserve les anciennes copies. Ne déplace pas ce dossier pendant que BEPC fonctionne. Si une erreur s’affiche, conserve le message pour la personne qui a préparé la clé.
+
+Aucune installation de Node, de Git, de Python, aucun compte et aucun abonnement ne sont nécessaires. Le paquet contient le moteur Node et les fichiers de l’application. Cette édition USB cible les PC Windows Intel/AMD 64 bits (x64) ; les métadonnées `version.json` précisent l’architecture. Le serveur n’écoute que sur ton ordinateur ; il n’est pas partagé sur le réseau. Si des raccourcis de même nom existent déjà, utilise les noms indiqués à la fin de l’installation, qui peuvent porter « (2) ». Une copie complète avec échec des raccourcis affiche un succès partiel explicite ; le guide explique comment ouvrir le dossier installé et réessayer.
 
 Garde **le même navigateur et le même profil**, à la même adresse `127.0.0.1:3000`. Les résultats sont enregistrés dans ce navigateur. Le mode privé et l’effacement des données du navigateur peuvent supprimer cette sauvegarde. Les données ne sont pas stockées dans le dossier du programme.
 
 ## Tous les jours
 
-- Lance **Lancer BEPC.cmd** avant de travailler. Lancer une seconde fois ouvre la version déjà active.
-- Quand tu as terminé, utilise **Arreter BEPC.cmd**. Fermer le navigateur seul laisse le serveur local actif.
+- Ouvre **BEPC Autonome** sur le Bureau avant de travailler. Lancer une seconde fois ouvre la version déjà active.
+- Quand tu as terminé, utilise **Arreter BEPC Autonome** sur le Bureau (ou **Arreter BEPC.cmd** dans le dossier). Fermer le navigateur seul laisse le serveur local actif.
 - Après un redémarrage du PC, relance le fichier Lancer.
 - Chaque élève doit utiliser son propre profil de navigateur pour ne pas mélanger ses résultats.
 
 ## Sans Internet et aide de Qwen
 
-Les fichiers de cours, exercices, corrections par règles et pages de l’application sont inclus dans ce paquet. Ils fonctionnent sans Internet lorsque le serveur local est lancé, y compris après un redémarrage. Les dix PDF de la sélection, leurs sept corrigés scannés et les deux propositions commentées d’espagnol2023/2024 sont inclus. Les liens vers les sources et les dossiers historiques non installés nécessitent Internet. Avant le départ, coupe la connexion, relance le programme et vérifie l’ouverture d’un PDF et de son corrigé.
+Les fichiers de cours, exercices, corrections par règles et pages de l’application sont inclus dans ce paquet. Ils fonctionnent sans Internet lorsque le serveur local est lancé, y compris après un redémarrage. Les dix PDF de la sélection, leurs sept corrigés scannés et les trois propositions commentées (espagnol 2023/2024 et EDHC 2025) sont inclus. Les liens vers les sources et les dossiers historiques non installés nécessitent Internet. La bibliothèque n’est pas exhaustive. Avant le départ, retire la clé, coupe la connexion, redémarre le PC, relance BEPC et vérifie un cours, un PDF, son corrigé et une sauvegarde. La checklist est dans le guide HTML.
 
 Qwen est facultatif. Son premier chargement nécessite Internet pour télécharger les poids du modèle dans **le navigateur utilisé**, et du matériel compatible WebGPU. Attends l’état **Qwen prêt**, puis ouvre **Discuter avec Qwen**. Ses réponses peuvent être lentes et contenir des erreurs ; vérifie-les avec les passages du cours affichés. Qwen ne décide pas des notes. Le cache du navigateur peut être évincé : les poids ne sont pas inclus dans le ZIP, et le programme reste utilisable par règles si Qwen est indisponible.
 
 ## Sauvegarder les résultats
 
-Utilise régulièrement **Sauvegarder** dans l’application. Garde le JSON exporté sur une clé USB ou dans un dossier distinct du programme. Pour changer de PC ou de navigateur, exporte avant le changement, puis utilise **Restaurer** dans le nouveau navigateur. La sauvegarde comprend aussi le brouillon et les tentatives du sujet original d’espagnol. Elle ne transporte pas les fichiersPDF, qui restent dans le dossier du programme, ni le modèle Qwen ; il faudra le charger dans le nouveau navigateur. Avant une restauration, exporte aussi l’état courant.
+Chaque semaine, clique sur **Sauvegarder** dans l’application. Retrouve **bepc-sauvegarde-AAAA-MM-JJ.json** dans **Téléchargements** (ou dans l’emplacement choisi), puis copie-le sur ta clé, dans **Mes sauvegardes BEPC**. Le dossier du programme ne contient pas tes progrès. Pour changer de PC ou de navigateur, exporte avant le changement, puis utilise **Restaurer** et confirme après lecture du récapitulatif. La sauvegarde comprend aussi le brouillon et les tentatives du sujet original d’espagnol. Elle ne transporte pas les fichiers PDF, qui restent dans le dossier du programme, ni le modèle Qwen ; il faudra le charger dans le nouveau navigateur. Avant une restauration, exporte aussi l’état courant.
 
 L’historique du pilote possède également un bouton **Exporter cet historique** dans `/pilote` pour relire les tentatives. Un export de lecture de cet historique ne remplace pas la sauvegarde générale restaurable.
 
@@ -47,7 +52,8 @@ npm run prepare:offline
 npm run verify:offline
 npm run check
 npm run test:e2e
-node scripts/build-windows.mjs --output 'C:\chemin\livraisons'
+node tests/windows-install.mjs
+node scripts/build-windows.mjs --usb --output 'C:\chemin\livraisons'
 ```
 
 La configuration Next doit comporter `output: 'standalone'`. La création du paquet copie le runtime Node utilisé, les fichiers nécessaires du serveur, les fichiers publics et les scripts du navigateur. Elle ne copie pas le dépôt, ses secrets `.env`, l’historique du navigateur ou les tests. Elle télécharge uniquement la licence officielle de la version de Node ; pour un poste sans réseau, passe `--node-license 'C:\chemin\LICENSE'` avec une copie officielle. Chaque paquet a un dossier unique, un ZIP, un inventaire SHA-256 et une empreinte du ZIP. Le script refuse d’écraser une copie existante.

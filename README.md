@@ -4,7 +4,7 @@ Préparation de3e en Côte d’Ivoire, priorité espagnolLV2. Les cours, les ent
 
 ## Pour l’élève
 
-Extraire le ZIP privé dans Documents\BEPC, lancer **Lancer BEPC.cmd**, puis ouvrir **Bien démarrer**. Aucun Node, npm, compte ni abonnement à installer sur le PC destinataire. Garder le même navigateur/profil à `http://127.0.0.1:3000`.
+Sur le PC destinataire, extraire **BEPC-USB.zip**, ouvrir le dossier **BEPC Autonome**, puis **00 - COMMENCER ICI.html**. Double-cliquer sur **Installer sur ce PC.cmd**, attendre la fin de la copie, puis ouvrir le raccourci **BEPC Autonome** sur le Bureau. La clé peut ensuite être retirée. Le guide et l’arrêt ont aussi leurs raccourcis. Aucun Node, npm, compte ni abonnement à installer sur ce PC. Garder le même navigateur/profil à `http://127.0.0.1:3000`. Une fiche courte et une checklist sans Internet sont incluses.
 
 - `/programme/espagnol` : sept cours développés, textes/dialogues originaux, grammaire, exercices et productions guidées.
 - `/espagnol/entrainement` : sujet original avec lecture,20questions fermées, rédaction personnelle et corrigés liés aux leçons. Le brouillon et les tentatives sont sauvegardés ; la rédaction n’est pas validée automatiquement.
@@ -23,7 +23,8 @@ npm run prepare:offline
 npm run verify:offline
 npm run check
 npm run test:e2e -- --workers=1
-npm run package:windows
+node tests/windows-install.mjs
+npm run package:windows -- --usb
 ```
 
 La préparation télécharge uniquement les PDF manquants du catalogue vérifié, avec validation SHA-256. La vérification ne fait aucune requête réseau. La construction du ZIP refuse un PDF manquant ou différent. Voir [installation](docs/installation-windows.md) et [annales hors ligne](docs/annales-hors-ligne.md).

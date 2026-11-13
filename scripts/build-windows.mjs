@@ -7,6 +7,7 @@ import { verifyOfflineAnnales } from './prepare-offline-annales.mjs';
 
 const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
+const usb = args.includes('--usb');
 const outputIndex = args.indexOf('--output');
 const outputRoot = path.resolve(outputIndex >= 0 ? args[outputIndex + 1] : path.join(project, 'dist'));
 const standalone = path.join(project, '.next', 'standalone');
@@ -23,9 +24,11 @@ const manifest = JSON.parse(await readFile(path.join(project, 'package.json'), '
 const buildId = (await readFile(path.join(project, '.next', 'BUILD_ID'), 'utf8')).trim();
 const date = new Date().toISOString().replace(/[:.]/g, '-');
 const folderName = `BEPC-Autonome-Windows-${process.arch}-${date}`;
-const destination = path.join(outputRoot, folderName);
+const delivery = path.join(outputRoot, folderName);
+const destination = usb ? path.join(delivery, 'BEPC Autonome') : delivery;
 await mkdir(outputRoot, { recursive: true });
 // Never reuse, erase or overwrite a user's existing package.
+if (usb) await mkdir(delivery);
 await mkdir(destination);
 const filter = source => {
   const annaleRelative = path.relative(annalesDirectory, source);
@@ -40,12 +43,13 @@ await cp(path.join(project, '.next', 'static'), path.join(destination, 'app', '.
 await mkdir(path.join(destination, 'runtime'));
 await cp(process.execPath, path.join(destination, 'runtime', 'node.exe'));
 await mkdir(path.join(destination, 'outils'));
-for (const name of ['launcher.cjs', 'run-server.cjs']) await cp(path.join(project, 'scripts', 'windows', name), path.join(destination, 'outils', name));
-for (const name of ['Lancer BEPC.cmd', 'Arreter BEPC.cmd']) await cp(path.join(project, 'scripts', 'windows', name), path.join(destination, name));
-const metadata = { app: 'bepc-autonome-ci', version: manifest.version, buildId, node: process.version, arch: process.arch, packagedAt: new Date().toISOString(), offlineAnnales: { documents: offlineAnnales.documents, bytes: offlineAnnales.bytes, preparedAt: offlineAnnales.manifest.preparedAt } };
+for (const name of ['launcher.cjs', 'run-server.cjs', 'install.cjs']) await cp(path.join(project, 'scripts', 'windows', name), path.join(destination, 'outils', name));
+for (const name of ['Lancer BEPC.cmd', 'Arreter BEPC.cmd', 'Installer sur ce PC.cmd', '00 - COMMENCER ICI.html', 'AIDE RAPIDE.txt']) await cp(path.join(project, 'scripts', 'windows', name), path.join(destination, name));
+const metadata = { app: 'bepc-autonome-ci', version: manifest.version, buildId, distributionRevision: 'usb-1', node: process.version, arch: process.arch, packagedAt: new Date().toISOString(), offlineAnnales: { documents: offlineAnnales.documents, bytes: offlineAnnales.bytes, preparedAt: offlineAnnales.manifest.preparedAt } };
 await writeFile(path.join(destination, 'version.json'), JSON.stringify(metadata, null, 2));
 await writeFile(path.join(destination, 'app', 'public', 'bepc-package.json'), JSON.stringify(metadata));
 await cp(path.join(project, 'docs', 'installation-windows.md'), path.join(destination, 'LISEZ-MOI.md'));
+await cp(path.join(project, 'scripts', 'windows', '00 - COMMENCER ICI.html'), path.join(destination, 'app', 'public', 'guide-installation.html'));
 await mkdir(path.join(destination, 'documentation'));
 for(const name of ['annales-hors-ligne.md','annales.md','entrainement-espagnol.md','spanish-sources.md','maths-study-sources.md','physics-sources.md','french-sources.md','english-study-sources.md','svt-sources.md','hg-sources.md','edhc-sources.md']) await cp(path.join(project,'docs',name),path.join(destination,'documentation',name));
 await mkdir(path.join(destination, 'licences'));
@@ -83,11 +87,12 @@ async function inventoryFolder(directory) {
 }
 await inventoryFolder(destination);
 await writeFile(path.join(destination, 'integrite.json'), JSON.stringify(inventory, null, 2));
-const archive = destination + '.zip';
+const archive = usb ? path.join(delivery, 'BEPC-USB.zip') : destination + '.zip';
 // Windows' built-in bsdtar keeps hidden .next files and supports long paths.
 // Older Compress-Archive omits hidden files; .NET4 ZipFile fails beyond 260 chars.
-execFileSync('tar.exe', ['-a', '-c', '-f', archive, '-C', destination, '.'], { windowsHide: true, stdio: 'inherit' });
+execFileSync('tar.exe', ['-a', '-c', '-f', archive, '-C', usb ? delivery : destination, usb ? 'BEPC Autonome' : '.'], { windowsHide: true, stdio: 'inherit' });
 const archiveBytes = await readFile(archive);
 const sha256 = createHash('sha256').update(archiveBytes).digest('hex');
 await writeFile(archive + '.sha256', sha256 + '  ' + path.basename(archive) + '\n');
+if (usb) await cp(path.join(destination, '00 - COMMENCER ICI.html'), path.join(delivery, 'COMMENCER-ICI.html'));
 console.log(JSON.stringify({ directory: destination, archive, bytes: (await stat(archive)).size, sha256, files: inventory.length, ...metadata }, null, 2));
