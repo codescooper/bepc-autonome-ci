@@ -18,3 +18,8 @@ playwright-report/
 public/annales/*.pdf
 public/annales/manifest.json
 public/annales/*.part
+
+# Private family copies explicitly offered as free downloads by Skill Nova
+ressources-privees/skill-nova/
+public/ressources-skillnova/*
+!public/ressources-skillnova/index.html

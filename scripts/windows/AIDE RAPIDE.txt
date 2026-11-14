@@ -20,6 +20,9 @@ TOUS LES JOURS
    Espagnol 2025 : sujet pages 1-2, corrige a partir de la page 3.
    Espagnol 2023/2024 : proposition commentee non officielle a deplier.
 5. Reprends les cours associes a tes erreurs.
+   Pour plus d'exercices, ouvre Ressources Skill Nova depuis l'accueil.
+   Commence par les 33 fiches de troisieme. Leurs corriges payants
+   ne sont pas inclus ; les cours locaux aident a revoir les notions.
 6. A la fin, ouvre "Arreter BEPC Autonome" sur le Bureau.
 
 GARDER TES PROGRES
@@ -30,7 +33,9 @@ la cle USB, dans un dossier "Mes sauvegardes BEPC".
 Copier le programme seul ne sauvegarde pas tes resultats.
 
 SANS INTERNET
-Les cours, exercices, 10 PDF installes et leurs corrections sont inclus.
+Les cours, 10 annales et leurs corrections sont inclus. La bibliotheque
+Skill Nova ajoute 227 fiches gratuites et 8 archives de bac, classees
+a part. Tous les fichiers installes se lisent sans Internet.
 Qwen est facultatif et son modele n'est pas dans le paquet.
 Les liens Source et les autres archives demandent Internet.
 

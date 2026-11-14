@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Ressources Skill Nova · BEPC Autonome</title>
+  <style>
+    :root{--ink:#172019;--paper:#f4f2e9;--green:#173d2b;--muted:#46564a;--line:#d2dacf;--soft:#e5eee3;--focus:#b95512}
+    *{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 Arial,Helvetica,sans-serif}a{color:var(--green);text-underline-offset:4px}button,input,select{font:inherit}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid var(--focus);outline-offset:4px}button,a,input,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:default;opacity:.55}header,main,footer{max-width:1120px;margin:auto;padding:1.4rem}header{padding-top:2rem}.brand{font-size:.85rem;font-weight:800;letter-spacing:.08em}.topbar{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:2.5rem}.topbar a{display:inline-flex;min-height:44px;align-items:center}.kicker{font-size:.8rem;letter-spacing:.11em;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:.6rem}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2rem,4.5vw,3.4rem);line-height:1.08;letter-spacing:-.035em;max-width:19ch;text-wrap:balance;margin-bottom:1rem}h2{font-size:1.5rem;line-height:1.25;margin-bottom:.8rem}h3{font-size:1.15rem;line-height:1.35;margin-bottom:.5rem}p{margin-bottom:1rem}.intro{max-width:72ch}.notice{border-left:4px solid var(--green);background:var(--soft);padding:1rem 1.2rem;margin:1.2rem 0}.notice p:last-child{margin:0}.small{font-size:.9rem;color:var(--muted)}.filters{background:white;border:1px solid var(--line);border-radius:12px;padding:1.3rem;margin-bottom:1.2rem}.filter-grid{display:grid;grid-template-columns:1fr 1fr 1.7fr;gap:1rem}label{display:block;font-weight:700;font-size:.9rem;margin-bottom:.4rem}select,input{width:100%;max-width:100%;min-height:48px;padding:.55rem .7rem;border:1px solid #74816f;border-radius:6px;background:#fff;color:var(--ink)}.filter-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:1rem}.button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.55rem .9rem;border:1px solid var(--green);border-radius:7px;background:#fff;color:var(--green);font-weight:700;text-decoration:none;line-height:1.3}.button.primary{background:var(--green);color:#fff}.button:hover:not(:disabled){background:var(--soft);color:var(--green)}.button.primary:hover{background:#24563b;color:#fff}.summary{margin:0;max-width:64ch}#catalogue-status{margin-bottom:1rem}.group{margin-top:1.8rem}.group-head{border-bottom:1px solid var(--line);padding-bottom:.7rem;margin-bottom:.8rem}.group-head p{margin:0}.resource{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;background:#fff;border:1px solid var(--line);border-radius:9px;padding:1.2rem;margin-bottom:.7rem}.meta{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin-bottom:.5rem}.badge{border:1px solid var(--line);border-radius:100px;padding:.15rem .55rem;font-size:.8rem;color:var(--green);background:#f5f8f2}.actions{display:flex;align-items:flex-start;flex-direction:column;gap:.6rem}.resource p{margin-bottom:.6rem}.resource .small:last-child{margin-bottom:0}.source{display:inline-flex;align-items:center;min-height:44px;font-size:.9rem}.course-links{padding-left:1.15rem;margin:.5rem 0 0}.course-links li{padding:.2rem 0}.course-links a{display:inline-block;min-height:44px;padding:.35rem 0}.empty{padding:1.4rem;background:#fff;border:1px solid var(--line);border-radius:9px}.pagination{display:flex;justify-content:center;align-items:center;gap:1rem;flex-wrap:wrap;margin:1.7rem 0}.pagination p{margin:0}details{border-top:1px solid var(--line);padding:.4rem 0}summary{min-height:48px;padding:.55rem 0;font-weight:700;cursor:pointer}footer{font-size:.9rem;color:var(--muted);padding-bottom:2.5rem}.skip{position:absolute;left:1rem;top:-8rem;background:white;padding:.6rem}.skip:focus{top:1rem}.source-note{background:white;border:1px solid var(--line);padding:1.2rem;border-radius:10px}.source-note p:last-child{margin:0}.hidden,[hidden]{display:none!important}
+    @media(max-width:760px){.filter-grid{grid-template-columns:1fr 1fr}.search-field{grid-column:1/-1}.resource{grid-template-columns:1fr}.actions{flex-direction:row;flex-wrap:wrap;align-items:center}.topbar{margin-bottom:1.5rem}}
+    @media(max-width:440px){body{font-size:17px}header,main,footer{padding:1rem}.filters{padding:1rem}.filter-grid{grid-template-columns:1fr}.search-field{grid-column:auto}.actions{align-items:stretch;flex-direction:column}.actions .button{width:100%}.resource{padding:1rem}.pagination{gap:.7rem}.topbar{gap:.3rem 1rem}}
+    @media print{body{background:white;font-size:11pt}header,main,footer{max-width:none;padding:.5rem}h1{font-size:25pt}.filters,.pagination,.skip,.topbar a{display:none}.resource{break-inside:avoid;grid-template-columns:1fr}.actions{display:none}.notice{background:white}.source-note{break-inside:avoid}h2,h3{break-after:avoid}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#filters">Aller aux filtres des ressources</a>
+  <header>
+    <div class="topbar"><span class="brand">BEPC AUTONOME · RESSOURCES COMPLÉMENTAIRES</span><a href="http://127.0.0.1:3000/">Retour à l’accueil BEPC</a></div>
+    <p class="kicker">Skill Nova · copies familiales préparées</p>
+    <h1>Des exercices pour aller plus loin.</h1>
+    <p class="intro">Commence par les fiches de troisième. Lis le cours de la notion, cherche les exercices sur ton cahier, puis reprends les points difficiles avec ton professeur.</p>
+    <div class="notice"><p><strong>Ces PDF gratuits sont des fiches d’exercices.</strong> Leurs corrigés détaillés ne font pas partie de ce téléchargement gratuit : ils sont généralement proposés séparément et payants sur Skill Nova. Les liens vers les cours locaux aident à travailler la notion ; ils ne constituent pas le corrigé de ces fiches.</p><p>Dans les PDF, <strong>« Voir le corrigé » peut ouvrir une page Internet payante</strong>.</p></div>
+    <p class="small">Les PDF se lisent depuis ce dossier sans Internet. Pour ouvrir un cours local, lance d’abord <strong>BEPC Autonome</strong> sur le Bureau. Compare chaque fiche avec le programme de ton établissement : un rapprochement de thème ne certifie pas son adéquation à l’épreuve ivoirienne.</p>
+  </header>
+  <main>
+    <noscript><div class="empty"><h2>Active JavaScript pour utiliser le catalogue</h2><p>Le catalogue fonctionne avec JavaScript, sans Internet. Les PDF déjà copiés restent lisibles directement dans le dossier <strong>documents</strong>.</p></div></noscript>
+    <div id="missing" class="empty" hidden><h2>Les ressources ne sont pas installées</h2><p>Cette page est prête, mais sa collection locale manque ou n’est pas reconnue. Demande la copie complète des ressources à la personne qui a préparé le programme. Garde le dossier entier avec <strong>manifest.js</strong> et <strong>documents</strong>.</p><p>Tu peux continuer avec les cours et les exercices déjà présents dans BEPC Autonome.</p><a class="button" href="http://127.0.0.1:3000/programme">Ouvrir les cours de BEPC</a></div>
+    <div id="library" hidden>
+      <form id="filters" class="filters" aria-label="Filtrer les ressources">
+        <div class="filter-grid">
+          <div><label for="level">Classe</label><select id="level"><option value="3ème" selected>Troisième · priorité BEPC</option><option value="college">Tout le collège</option><optgroup label="Revoir les bases"><option value="4ème">Quatrième</option><option value="5ème">Cinquième</option><option value="6ème">Sixième</option></optgroup><optgroup label="Autres niveaux"><option value="2nde">Seconde</option><option value="1ère">Première</option><option value="Terminale">Terminale</option><option value="bac">Sujets du bac · lycée</option><option value="all">Tous les niveaux</option></optgroup></select></div>
+          <div><label for="subject">Matière</label><select id="subject"><option value="all">Toutes les matières</option><option value="mathematiques">Mathématiques</option><option value="physique">Physique</option><option value="chimie">Chimie</option></select></div>
+          <div class="search-field"><label for="search">Chercher un thème</label><input id="search" type="search" placeholder="Thalès, énergie, équations…" autocomplete="off"></div>
+        </div>
+        <div class="filter-foot"><p id="collection-summary" class="summary small"></p><button type="button" id="reset" class="button">Revenir à la troisième</button></div>
+      </form>
+      <p id="catalogue-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      <h2 id="results-title" tabindex="-1">Les fiches</h2>
+      <div id="results"></div>
+      <nav id="pagination" class="pagination" aria-label="Pages des ressources" hidden><button id="previous" type="button" class="button">Page précédente</button><p id="page-label"></p><button id="next" type="button" class="button">Page suivante</button></nav>
+    </div>
+    <section class="source-note" aria-labelledby="about-title">
+      <h2 id="about-title">Garde les bons repères</h2>
+      <details><summary>Utiliser les fichiers hors ligne</summary><p>Ouvre un PDF, travaille sur ton cahier et garde ce dossier entier lors d’une copie. Si un fichier manque, recopie la collection complète. Aucun compte ni modèle Qwen n’est nécessaire. Cette bibliothèque ne note pas tes réponses et ne modifie pas ta progression.</p></details>
+      <details><summary>Sources et usage familial</summary><p>Les fichiers ont été proposés gratuitement au téléchargement par Skill Nova. Les contenus restent propriétaires et réservés ici à la copie familiale privée. Ne revends pas les documents et ne les republie pas sur un site ou dans un dépôt public.</p><p><a href="https://skill-nova.academy/exercices/" target="_blank" rel="noopener noreferrer">Catalogue Skill Nova · Internet nécessaire</a> · <a href="https://skill-nova.academy/mentions-legales/" target="_blank" rel="noopener noreferrer">Conditions du site · Internet nécessaire</a></p><p>Les cours HTML, les QCM interactifs et les corrigés payants du site n’ont pas été copiés dans cette bibliothèque.</p></details>
+    </section>
+  </main>
+  <footer>BEPC Autonome · cette bibliothèque complète les cours installés. Les sujets du bac, lorsqu’ils sont affichés, sont des documents de lycée et ne sont pas des annales BEPC de Côte d’Ivoire.</footer>
+  <script src="manifest.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var origin = 'http://127.0.0.1:3000';
+    var levels = ['6ème', '5ème', '4ème', '3ème', '2nde', '1ère', 'Terminale'];
+    var subjects = { mathematiques: 'Mathématiques', physique: 'Physique', chimie: 'Chimie' };
+    var identifier = /^[a-zA-Z0-9_-]{1,100}$/;
+    var slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+    var filePattern = /^documents\/[a-z0-9-]+\/[a-zA-Z0-9_-]+\.pdf$/;
+    var data = window.BEPC_SKILLNOVA;
+    var missing = document.getElementById('missing');
+    if (!data || data.schemaVersion !== 1 || data.privateUseOnly !== true || !Array.isArray(data.items) || data.items.length > 2000) { missing.hidden = false; return; }
+    var rejected = 0;
+    var seen = new Set();
+    var items = data.items.filter(function (item) {
+      var valid = item && typeof item.id === 'string' && identifier.test(item.id) && !seen.has(item.id)
+        && typeof item.title === 'string' && item.title.length > 0 && item.title.length <= 600
+        && typeof item.file === 'string' && filePattern.test(item.file)
+        && levels.indexOf(item.level) !== -1 && Object.prototype.hasOwnProperty.call(subjects, item.subject)
+        && (item.kind === 'exercice' || item.kind === 'bac') && Number.isSafeInteger(item.bytes) && item.bytes > 0
+        && typeof item.sha256 === 'string' && /^[a-f0-9]{64}$/i.test(item.sha256);
+      if (valid) seen.add(item.id); else rejected++;
+      return valid;
+    });
+    if (!items.length) { missing.hidden = false; return; }
+    function text(value) { return typeof value === 'string' ? value : ''; }
+    function normalise(value) { return text(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+    var order = { '3ème': 0, '4ème': 1, '5ème': 2, '6ème': 3, '2nde': 4, '1ère': 5, 'Terminale': 6 };
+    items.sort(function (a, b) {
+      return Number(a.kind === 'bac') - Number(b.kind === 'bac') || order[a.level] - order[b.level]
+        || subjects[a.subject].localeCompare(subjects[b.subject], 'fr') || a.title.localeCompare(b.title, 'fr');
+    });
+    function el(tag, value, className) {
+      var node = document.createElement(tag);
+      if (value !== undefined) node.textContent = value;
+      if (className) node.className = className;
+      return node;
+    }
+    function sourceUrl(value) {
+      try { var url = new URL(value); return url.protocol === 'https:' && url.hostname === 'skill-nova.academy' ? url.href : null; } catch (_) { return null; }
+    }
+    function formattedSize(bytes) { return bytes >= 1048576 ? (bytes / 1048576).toLocaleString('fr-FR', {maximumFractionDigits: 1}) + ' Mo' : Math.ceil(bytes / 1024).toLocaleString('fr-FR') + ' Ko'; }
+    var level = document.getElementById('level');
+    var subject = document.getElementById('subject');
+    var search = document.getElementById('search');
+    var results = document.getElementById('results');
+    var status = document.getElementById('catalogue-status');
+    var pagination = document.getElementById('pagination');
+    var previous = document.getElementById('previous');
+    var next = document.getElementById('next');
+    var pageLabel = document.getElementById('page-label');
+    var page = 0, perPage = 20;
+    document.getElementById('library').hidden = false;
+    var prepared = new Date(data.preparedAt);
+    document.getElementById('collection-summary').textContent = items.length.toLocaleString('fr-FR') + ' PDF référencés dans cette copie' + (Number.isFinite(prepared.getTime()) ? ' · préparée le ' + prepared.toLocaleDateString('fr-FR') : '') + '.';
+    function makeResource(item) {
+      var article = el('article', undefined, 'resource');
+      var body = el('div');
+      var meta = el('p', undefined, 'meta');
+      meta.append(el('span', item.level + ' · ' + subjects[item.subject]));
+      meta.append(el('span', item.kind === 'bac' ? 'Sujet du bac' : 'Fiche d’exercices', 'badge'));
+      body.append(meta, el('h3', item.title));
+      if (item.kind === 'bac') {
+        var details = [Number.isInteger(item.year) && item.year >= 1900 && item.year <= 2100 ? String(item.year) : '', text(item.country).slice(0, 100)].filter(Boolean);
+        if (details.length) body.append(el('p', details.join(' · '), 'small'));
+      }
+      if (text(item.note)) body.append(el('p', item.note.slice(0, 600), 'small'));
+      var links = el('ul', undefined, 'course-links');
+      var relation = { directe: 'Même thème dans le cours local', partielle: 'Lien partiel avec le cours local', complement: 'Complément à comparer à ton programme' };
+      var lessons = Array.isArray(item.lessons) ? item.lessons.slice(0, 6) : [];
+      lessons.forEach(function (lesson) {
+        if (!lesson || (lesson.subject !== 'mathematiques' && lesson.subject !== 'physique-chimie') || typeof lesson.unit !== 'string' || !slug.test(lesson.unit)) return;
+        var li = el('li');
+        var a = el('a', 'Revoir le cours : ' + (text(lesson.title).slice(0, 200) || lesson.unit.replace(/-/g, ' ')));
+        a.href = origin + '/programme/' + encodeURIComponent(lesson.subject) + '/' + encodeURIComponent(lesson.unit);
+        li.append(a); links.append(li);
+      });
+      if (links.children.length) { body.append(el('p', relation[item.relation] || 'Cours de la notion à revoir', 'small'), links); }
+      else if (item.relation === 'complement') body.append(el('p', relation.complement, 'small'));
+      var actions = el('div', undefined, 'actions');
+      var pdf = el('a', 'Ouvrir le PDF local', 'button primary');
+      pdf.href = item.file; pdf.target = '_blank'; pdf.rel = 'noopener';
+      pdf.setAttribute('aria-label', 'Ouvrir le PDF local : ' + item.title);
+      actions.append(pdf, el('span', formattedSize(item.bytes), 'small'));
+      var source = sourceUrl(item.sourcePage);
+      if (source) { var aSource = el('a', 'Source · Internet nécessaire', 'source'); aSource.href = source; aSource.target = '_blank'; aSource.rel = 'noopener noreferrer'; actions.append(aSource); }
+      article.append(body, actions); return article;
+    }
+    function groupName(item) { return item.kind === 'bac' ? 'Sujets du bac · lycée' : (['6ème', '5ème', '4ème', '3ème'].indexOf(item.level) !== -1 ? 'Collège · ' : 'Lycée · ') + item.level; }
+    function reset() { level.value = '3ème'; subject.value = 'all'; search.value = ''; page = 0; render(); }
+    function render() {
+      var words = normalise(search.value).trim().split(/\s+/).filter(Boolean);
+      var filtered = items.filter(function (item) {
+        var selected = level.value;
+        if (selected === 'bac') { if (item.kind !== 'bac') return false; }
+        else if (selected === 'college') { if (item.kind !== 'exercice' || ['6ème', '5ème', '4ème', '3ème'].indexOf(item.level) === -1) return false; }
+        else if (selected !== 'all' && (item.level !== selected || item.kind === 'bac')) return false;
+        if (subject.value !== 'all' && item.subject !== subject.value) return false;
+        var haystack = normalise(item.title + ' ' + subjects[item.subject] + ' ' + text(item.country));
+        return words.every(function (word) { return haystack.includes(word); });
+      });
+      var pages = Math.max(1, Math.ceil(filtered.length / perPage));
+      page = Math.max(0, Math.min(page, pages - 1));
+      results.replaceChildren();
+      status.textContent = filtered.length.toLocaleString('fr-FR') + ' ressource' + (filtered.length > 1 ? 's' : '') + ' correspondant aux filtres.' + (rejected ? ' Certaines entrées non reconnues ont été écartées ; demande une copie vérifiée.' : '');
+      if (!filtered.length) {
+        var empty = el('div', undefined, 'empty'); empty.append(el('h3', 'Essaie un autre thème'), el('p', 'Écris un mot plus court, choisis une autre classe ou efface les filtres pour retrouver les fiches de troisième.'));
+        var clear = el('button', 'Retrouver les fiches de troisième', 'button'); clear.type = 'button'; clear.addEventListener('click', reset); empty.append(clear); results.append(empty);
+      } else {
+        var currentGroup = '', section;
+        filtered.slice(page * perPage, (page + 1) * perPage).forEach(function (item) {
+          var name = groupName(item);
+          if (name !== currentGroup) {
+            currentGroup = name; section = el('section', undefined, 'group'); var head = el('div', undefined, 'group-head'); head.append(el('h3', name));
+            if (item.kind === 'bac') head.append(el('p', 'Documents de lycée ; ce ne sont pas des annales BEPC ivoiriennes.', 'small'));
+            section.append(head); results.append(section);
+          }
+          section.append(makeResource(item));
+        });
+      }
+      pagination.hidden = pages <= 1;
+      previous.disabled = page === 0; next.disabled = page >= pages - 1;
+      pageLabel.textContent = 'Page ' + (page + 1) + ' sur ' + pages;
+    }
+    function change() { page = 0; render(); }
+    level.addEventListener('change', change); subject.addEventListener('change', change); search.addEventListener('input', change);
+    document.getElementById('filters').addEventListener('submit', function (event) { event.preventDefault(); change(); });
+    document.getElementById('reset').addEventListener('click', reset);
+    function turn(delta) { page += delta; render(); var title = document.getElementById('results-title'); title.focus({preventScroll: true}); title.scrollIntoView({block: 'start'}); }
+    previous.addEventListener('click', function () { turn(-1); }); next.addEventListener('click', function () { turn(1); });
+    render();
+  }());
+  </script>
+</body>
+</html>

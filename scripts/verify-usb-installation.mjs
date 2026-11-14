@@ -37,6 +37,18 @@ for (const item of manifest.items) {
  assert.equal(createHash('sha256').update(bytes).digest('hex'), item.sha256, item.id);
 }
 const state = JSON.parse(await readFile(path.join(destination, 'etat/serveur.json'), 'utf8'));
-const report = { source, destination, desktop, verifiedFiles:JSON.parse(await readFile(path.join(destination, 'integrite.json'), 'utf8')).length, localPdfs:manifest.items.length, copiedWithoutSourceState:true, otherCopyGuard:'passed', installedDoubleLaunch:'passed', localRoutes:'passed', serverPid:state.pid, startedAt:state.startedAt, noActualDesktopChanges:true, noInternetDownloads:true, completedAt:new Date().toISOString() };
+const metadata=JSON.parse(await readFile(path.join(destination,'version.json'),'utf8'));
+let skillNovaPdfs=0;
+if(metadata.skillNova){
+ const response=await fetch(origin+'/ressources-skillnova/index.html');assert.equal(response.status,200);
+ const library=await(await fetch(origin+'/ressources-skillnova/manifest.json')).json();
+ assert.equal(library.items.length,metadata.skillNova.documents);
+ for(const item of library.items){
+  assert.match(item.file,/^documents\/[a-z0-9-]+\/[a-zA-Z0-9_-]+\.pdf$/);
+  const pdf=await fetch(origin+'/ressources-skillnova/'+item.file);assert.equal(pdf.status,200);
+  const bytes=Buffer.from(await pdf.arrayBuffer());assert.equal(createHash('sha256').update(bytes).digest('hex'),item.sha256);skillNovaPdfs++;
+ }
+}
+const report = { source, destination, desktop, verifiedFiles:JSON.parse(await readFile(path.join(destination, 'integrite.json'), 'utf8')).length, localPdfs:manifest.items.length, skillNovaPdfs, copiedWithoutSourceState:true, otherCopyGuard:'passed', installedDoubleLaunch:'passed', localRoutes:'passed', serverPid:state.pid, startedAt:state.startedAt, noActualDesktopChanges:true, noInternetDownloads:true, completedAt:new Date().toISOString() };
 await writeFile(path.join(qaRoot, 'verification-installation.json'), JSON.stringify(report, null, 2));
 console.log(JSON.stringify(report, null, 2));

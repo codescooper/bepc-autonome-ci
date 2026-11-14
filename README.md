@@ -1,4 +1,4 @@
-# BEPC Autonome CI — Windows hors ligne0.3
+# BEPC Autonome CI — Windows hors ligne 0.3.1
 
 Préparation de3e en Côte d’Ivoire, priorité espagnolLV2. Les cours, les entraînements originaux, les PDF installés, les corrigés scannés et les propositions commentées sont utilisables sans Internet lorsque le serveur local est lancé.
 
@@ -9,6 +9,7 @@ Sur le PC destinataire, extraire **BEPC-USB.zip**, ouvrir le dossier **BEPC Auto
 - `/programme/espagnol` : sept cours développés, textes/dialogues originaux, grammaire, exercices et productions guidées.
 - `/espagnol/entrainement` : sujet original avec lecture,20questions fermées, rédaction personnelle et corrigés liés aux leçons. Le brouillon et les tentatives sont sauvegardés ; la rédaction n’est pas validée automatiquement.
 - `/annales` : dix PDF locaux inspectés (2023–2025), dont trois sujets d’espagnol. Sept contiennent un corrigé scanné. Les sujets sans barème peuvent proposer une correction éditoriale locale clairement distincte d’un corrigé officiel.
+- `/ressources-skillnova/index.html` : bibliothèque privée complémentaire de 227 recueils d’exercices gratuits, dont 33 de troisième reliés aux notions locales, et huit archives de bac classées à part. Les corrigés détaillés payants ne sont pas inclus. La page fonctionne aussi depuis le dossier, avec ses fichiers locaux.
 - `/programme` : fiches du référentiel. Les huit matières ciblées sont développées ; les matières complémentaires restent plus synthétiques.
 - `/pilote` : sources, indices progressifs et historique pour les trois unités du pilote.
 - **Sauvegarder/Restaurer** : progression, révisions, historique du pilote, scores des mini-tests, brouillon et historique du sujet espagnol. Conserver le JSON séparément sur cléUSB.
@@ -21,10 +22,12 @@ Le dossier du programme doit être copié en entier. Les PDF ne sont pas dans la
 npm install
 npm run prepare:offline
 npm run verify:offline
+npm run prepare:skillnova
+npm run verify:skillnova
 npm run check
 npm run test:e2e -- --workers=1
 node tests/windows-install.mjs
-npm run package:windows -- --usb
+npm run package:windows -- --usb --with-skillnova
 ```
 
 La préparation télécharge uniquement les PDF manquants du catalogue vérifié, avec validation SHA-256. La vérification ne fait aucune requête réseau. La construction du ZIP refuse un PDF manquant ou différent. Voir [installation](docs/installation-windows.md) et [annales hors ligne](docs/annales-hors-ligne.md).

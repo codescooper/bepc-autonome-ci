@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { verifyOfflineAnnales } from './prepare-offline-annales.mjs';
+import { verifySkillNova, skillNovaDirectory } from './prepare-skillnova.mjs';
 
 const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -19,6 +20,11 @@ if (process.platform !== 'win32') throw new Error('Construire le paquet sur Wind
 // Downloading is an explicit preparation step, never a side effect of packaging.
 const offlineAnnales = await verifyOfflineAnnales();
 const allowedAnnales = new Set(['manifest.json', ...offlineAnnales.manifest.items.map(item => path.basename(item.file))]);
+const hasSkillNova = await access(path.join(skillNovaDirectory, 'manifest.json')).then(()=>true,()=>false);
+const offlineSkillNova = (args.includes('--with-skillnova') || hasSkillNova) ? await verifySkillNova() : null;
+const allowedSkillNova = new Set(['index.html', ...(offlineSkillNova ? ['manifest.json','manifest.js',...offlineSkillNova.manifest.items.map(item=>item.file)] : [])]);
+const skillNovaDirectories = new Set();
+for (const name of allowedSkillNova) { const parts=name.split('/'); for(let i=1;i<parts.length;i++)skillNovaDirectories.add(parts.slice(0,i).join('/')); }
 await access(path.join(standalone, 'server.js')).catch(() => { throw new Error('Lance npm run check avec output: standalone avant de creer le paquet.'); });
 const manifest = JSON.parse(await readFile(path.join(project, 'package.json'), 'utf8'));
 const buildId = (await readFile(path.join(project, '.next', 'BUILD_ID'), 'utf8')).trim();
@@ -33,6 +39,8 @@ await mkdir(destination);
 const filter = source => {
   const annaleRelative = path.relative(annalesDirectory, source);
   if (annaleRelative && !annaleRelative.startsWith('..') && !path.isAbsolute(annaleRelative) && !allowedAnnales.has(annaleRelative)) return false;
+  const resourceRelative = path.relative(skillNovaDirectory, source).split(path.sep).join('/');
+  if (resourceRelative && !resourceRelative.startsWith('..') && !path.isAbsolute(resourceRelative) && !allowedSkillNova.has(resourceRelative) && !skillNovaDirectories.has(resourceRelative)) return false;
   const name = path.basename(source);
   const relative = path.relative(standalone, source).split(path.sep).join('/');
   return !skip.has(name) && relative !== '.next/cache' && !name.startsWith('.env.') && !name.endsWith('.log');
@@ -45,13 +53,13 @@ await cp(process.execPath, path.join(destination, 'runtime', 'node.exe'));
 await mkdir(path.join(destination, 'outils'));
 for (const name of ['launcher.cjs', 'run-server.cjs', 'install.cjs']) await cp(path.join(project, 'scripts', 'windows', name), path.join(destination, 'outils', name));
 for (const name of ['Lancer BEPC.cmd', 'Arreter BEPC.cmd', 'Installer sur ce PC.cmd', '00 - COMMENCER ICI.html', 'AIDE RAPIDE.txt']) await cp(path.join(project, 'scripts', 'windows', name), path.join(destination, name));
-const metadata = { app: 'bepc-autonome-ci', version: manifest.version, buildId, distributionRevision: 'usb-1', node: process.version, arch: process.arch, packagedAt: new Date().toISOString(), offlineAnnales: { documents: offlineAnnales.documents, bytes: offlineAnnales.bytes, preparedAt: offlineAnnales.manifest.preparedAt } };
+const metadata = { app: 'bepc-autonome-ci', version: manifest.version, buildId, distributionRevision: offlineSkillNova ? 'usb-2-skillnova' : 'usb-1', node: process.version, arch: process.arch, packagedAt: new Date().toISOString(), offlineAnnales: { documents: offlineAnnales.documents, bytes: offlineAnnales.bytes, preparedAt: offlineAnnales.manifest.preparedAt }, ...(offlineSkillNova ? { skillNova:{documents:offlineSkillNova.documents,bytes:offlineSkillNova.bytes,preparedAt:offlineSkillNova.manifest.preparedAt} } : {}) };
 await writeFile(path.join(destination, 'version.json'), JSON.stringify(metadata, null, 2));
 await writeFile(path.join(destination, 'app', 'public', 'bepc-package.json'), JSON.stringify(metadata));
 await cp(path.join(project, 'docs', 'installation-windows.md'), path.join(destination, 'LISEZ-MOI.md'));
 await cp(path.join(project, 'scripts', 'windows', '00 - COMMENCER ICI.html'), path.join(destination, 'app', 'public', 'guide-installation.html'));
 await mkdir(path.join(destination, 'documentation'));
-for(const name of ['annales-hors-ligne.md','annales.md','entrainement-espagnol.md','spanish-sources.md','maths-study-sources.md','physics-sources.md','french-sources.md','english-study-sources.md','svt-sources.md','hg-sources.md','edhc-sources.md']) await cp(path.join(project,'docs',name),path.join(destination,'documentation',name));
+for(const name of ['annales-hors-ligne.md','annales.md','entrainement-espagnol.md','spanish-sources.md','maths-study-sources.md','physics-sources.md','french-sources.md','english-study-sources.md','svt-sources.md','hg-sources.md','edhc-sources.md','skillnova-hors-ligne.md']) await cp(path.join(project,'docs',name),path.join(destination,'documentation',name));
 await mkdir(path.join(destination, 'licences'));
 const licenseIndex = args.indexOf('--node-license');
 const nodeLicense = licenseIndex >= 0

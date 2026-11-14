@@ -1,17 +1,19 @@
 {
   "name": "bepc-autonome-ci",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "node tests/smoke.mjs && node tests/coverage.mjs && node tests/progression.mjs && node tests/assessment-result.mjs && node tests/rubric-match.mjs && node tests/order-answer.mjs && node tests/hybrid-grader.mjs && node tests/portable-local-ai.mjs && node tests/pilot-learning.mjs && node tests/backup.mjs && node tests/annales.mjs && node tests/spanish-course.mjs && node tests/spanish-practice.mjs && node tests/physics-study.mjs && node tests/offline-annales.mjs && node tests/maths-study.mjs && node tests/edhc-study.mjs && node tests/svt-study.mjs && node tests/french-study.mjs && node tests/english-study.mjs && node tests/assessment-options.mjs && node tests/hg-study.mjs",
+    "test": "node tests/smoke.mjs && node tests/coverage.mjs && node tests/progression.mjs && node tests/assessment-result.mjs && node tests/rubric-match.mjs && node tests/order-answer.mjs && node tests/hybrid-grader.mjs && node tests/portable-local-ai.mjs && node tests/pilot-learning.mjs && node tests/backup.mjs && node tests/annales.mjs && node tests/spanish-course.mjs && node tests/spanish-practice.mjs && node tests/physics-study.mjs && node tests/offline-annales.mjs && node tests/maths-study.mjs && node tests/edhc-study.mjs && node tests/svt-study.mjs && node tests/french-study.mjs && node tests/english-study.mjs && node tests/assessment-options.mjs && node tests/hg-study.mjs && node tests/skillnova-resources.mjs",
     "check": "npm run test && npm run build",
     "test:e2e": "playwright test",
     "package:windows": "node scripts/build-windows.mjs",
     "prepare:offline": "node scripts/prepare-offline-annales.mjs",
-    "verify:offline": "node scripts/prepare-offline-annales.mjs --verify"
+    "verify:offline": "node scripts/prepare-offline-annales.mjs --verify",
+    "prepare:skillnova": "node scripts/prepare-skillnova.mjs",
+    "verify:skillnova": "node scripts/prepare-skillnova.mjs --verify"
   },
   "dependencies": {
     "@huggingface/transformers": "4.3.2",

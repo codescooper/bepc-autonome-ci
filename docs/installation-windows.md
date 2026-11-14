@@ -4,7 +4,7 @@
 
 1. Copie **BEPC-USB.zip** sur la clé. Sur le PC de l’élève, clique droit sur le ZIP → **Extraire tout** → **Extraire**. Ouvre le dossier obtenu puis **BEPC Autonome**. Ne lance pas depuis l’intérieur du ZIP.
 2. Ouvre **00 - COMMENCER ICI.html** : c’est le guide par étapes, lisible dans un navigateur sans Internet. Une version courte est dans **AIDE RAPIDE.txt**.
-3. Double-clique sur **Installer sur ce PC.cmd**. Attends **Installation terminée**. Le programme vérifie ses fichiers, les copie dans le compte Windows et crée les raccourcis **BEPC Autonome**, **Guide BEPC Autonome** et **Arreter BEPC Autonome** sur le Bureau. Prévois au moins 500 Mo libres pour extraire et installer.
+3. Double-clique sur **Installer sur ce PC.cmd**. Attends **Installation terminée**. Le programme vérifie ses fichiers, les copie dans le compte Windows et crée les raccourcis **BEPC Autonome**, **Guide BEPC Autonome** et **Arreter BEPC Autonome** sur le Bureau. Prévois au moins 1 Go libres pour extraire et installer.
 4. Double-clique sur **BEPC Autonome** sur le Bureau. L’accueil apparaît à **http://127.0.0.1:3000/**. Tu peux alors retirer la clé ; le programme est sur le PC. Le guide reste accessible par son raccourci.
 5. Choisis **Espagnol LV2** pour les cours, ou **Annales et corrigés**, puis **Espagnol LV2** et une année. Pour 2025, le sujet est aux pages 1–2 du PDF et le corrigé commence page 3. Pour 2023/2024, ouvre la proposition commentée non officielle et déplie les questions.
 
@@ -28,6 +28,10 @@ Garde **le même navigateur et le même profil**, à la même adresse `127.0.0.1
 Les fichiers de cours, exercices, corrections par règles et pages de l’application sont inclus dans ce paquet. Ils fonctionnent sans Internet lorsque le serveur local est lancé, y compris après un redémarrage. Les dix PDF de la sélection, leurs sept corrigés scannés et les trois propositions commentées (espagnol 2023/2024 et EDHC 2025) sont inclus. Les liens vers les sources et les dossiers historiques non installés nécessitent Internet. La bibliothèque n’est pas exhaustive. Avant le départ, retire la clé, coupe la connexion, redémarre le PC, relance BEPC et vérifie un cours, un PDF, son corrigé et une sauvegarde. La checklist est dans le guide HTML.
 
 Qwen est facultatif. Son premier chargement nécessite Internet pour télécharger les poids du modèle dans **le navigateur utilisé**, et du matériel compatible WebGPU. Attends l’état **Qwen prêt**, puis ouvre **Discuter avec Qwen**. Ses réponses peuvent être lentes et contenir des erreurs ; vérifie-les avec les passages du cours affichés. Qwen ne décide pas des notes. Le cache du navigateur peut être évincé : les poids ne sont pas inclus dans le ZIP, et le programme reste utilisable par règles si Qwen est indisponible.
+
+## Ressources complémentaires Skill Nova
+
+Depuis l’accueil, **Ressources Skill Nova** ouvre une bibliothèque locale avec filtre classe/matière, recherche et liens vers les cours. L’édition 0.3.1 inclut 227 recueils d’exercices gratuits (dont 33 de troisième) et huit archives de baccalauréat, rangées séparément. Les corrigés détaillés Skill Nova sont généralement payants et ne sont pas inclus ; les liens « Voir le corrigé » dans les PDF peuvent demander Internet et un achat. Cette bibliothèque complète les cours ; elle ne remplace pas les corrigés de nos annales ni une validation par le professeur. Voir `documentation/skillnova-hors-ligne.md` dans le paquet.
 
 ## Sauvegarder les résultats
 
